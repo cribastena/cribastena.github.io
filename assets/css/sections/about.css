@@ -38,6 +38,36 @@
 	margin-bottom: 0;
 }
 
+/* Foto decorativa del about: en ordenador se coloca a la derecha del texto,
+   arriba de los iconos, aprovechando el espacio en blanco superior/derecho.
+   En móvil se oculta para no alterar el layout existente. */
+.about-photo {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "text photo"
+      "skills skills";
+    row-gap: 0.5rem;  /* iconos pegados al texto de arriba */
+  }
+  .about-text { grid-area: text; }
+  .about-photo {
+    grid-area: photo;
+    display: block;
+    justify-self: end;
+    align-self: start;
+    margin-right: 3rem;   /* un poco más a la izquierda del borde */
+    margin-top: -5rem;    /* más arriba, solapando el hueco del título */
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+  }
+  .skills-carousel { grid-area: skills; margin-top: 0.5rem; margin-bottom: 0; }
+}
+
 .about-text {
   display: grid;
   grid-template-columns: 1fr;
@@ -86,7 +116,8 @@
   width: 100%;
   display: flex;
   justify-content: center; /* centra el track dentro del contenedor */
-  margin-top: var(--space-xl);
+  margin-top: 0.5rem;      /* pegado al texto de arriba */
+  margin-bottom: 0;
 }
 
 .skills-track {
