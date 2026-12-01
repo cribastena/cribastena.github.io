@@ -1,5 +1,5 @@
 .about {
-	background: var(--color-bg-alt);
+	background: #ffffff;
 	position: relative;
 	margin-top: -2px; /* elimina cualquier separación o línea de subpíxel con el hero */
 }
@@ -72,8 +72,8 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  max-width: 48%;
-  min-width: 0 auto;
+  max-width: 100%;
+  min-width: 0;
 }
 @media (max-width: 768px) {
   .about-text {
@@ -168,19 +168,35 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
+  /* Móvil/tablet: grid fijo de 4 columnas = 2 filas de 4 iconos, siempre ordenado */
   .skills-track {
-    flex-wrap: wrap; /* permite que los iconos pasen a la siguiente fila */
-    justify-content: center;
-    gap: 0.8rem; /* poco margen entre iconos */
-    width: 95%; /* usa casi todo el ancho disponible */
-    max-width: 95vw;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1.5rem 0.5rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .skill-icon {
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* Todos los iconos al mismo tamaño uniforme para que las filas queden ordenadas */
+  .skills-track .skill-icon img,
+  .skills-track .skill-icon svg,
+  .skills-track .skill-icon[title="Fotografía"] img,
+  .skills-track .skill-icon[title="Ilustraciones"] img,
+  .skills-track .skill-icon[title="PROCREATE"] img {
+    width: 2.2rem;
+    height: 2.2rem;
+    margin: 0;
+    align-self: center;
   }
   
-  .skill-icon {
-    flex-basis: calc(25% - 0.8rem); /* 4 iconos por fila (25% cada uno) */
-    max-width: calc(25% - 0.8rem);
-  }
   
   .skill-icon svg {
     width: 2rem;
@@ -262,5 +278,40 @@
   .skills-track .skill-icon[title="PROCREATE"] img {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* ============ MÓVIL: normalización final de iconos ============
+   Bloque al final del archivo para ganar en la cascada sobre las
+   reglas de tamaño especial (Cinema 4D, Procreate) y garantizar
+   2 filas horizontales de 4 iconos con el mismo tamaño. */
+@media (max-width: 768px) {
+  .skills-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1.5rem 0.5rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .skills-track .skill-icon,
+  .skills-track .skill-icon[title="Fotografía"],
+  .skills-track .skill-icon[title="Ilustraciones"],
+  .skills-track .skill-icon[title="PROCREATE"] {
+    flex-basis: auto;
+    max-width: 100%;
+  }
+
+  .skills-track .skill-icon img,
+  .skills-track .skill-icon svg,
+  .skills-track .skill-icon[title="Fotografía"] img,
+  .skills-track .skill-icon[title="Ilustraciones"] img,
+  .skills-track .skill-icon[title="PROCREATE"] img {
+    width: 2.2rem !important;
+    height: 2.2rem !important;
+    margin: 0;
+    align-self: center;
   }
 }

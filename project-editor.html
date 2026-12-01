@@ -830,7 +830,7 @@
       }
       .bassa-banner-track {
         width: max-content;
-        animation: bassa-marquee 10s linear infinite;   /* más rápido en móvil */
+        animation: bassa-marquee 6s linear infinite;   /* mucho más rápido en móvil */
       }
       .bassa-banner-track img {
         flex: 0 0 33.3334vw;      /* 3 fotos visibles por pantalla */
@@ -1891,7 +1891,9 @@
         'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-01-08%20a%20las%2012.57.56.png',
         'https://ik.imagekit.io/7zyxg26dj/IMG_2511.PNG',
         'https://ik.imagekit.io/7zyxg26dj/IMG_4377%202.PNG',
-        'https://ik.imagekit.io/7zyxg26dj/IMG_4094%202.PNG'
+        'https://ik.imagekit.io/7zyxg26dj/IMG_4094%202.PNG',
+        'https://ik.imagekit.io/7zyxg26dj/IMG_0703%202.jpg?updatedAt=1796063409960',
+        'https://ik.imagekit.io/7zyxg26dj/IMG_3921.jpg?updatedAt=1796063410440'
       ],
       'ux-ui': [
         'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-01-09%20a%20las%2015.29.47.png'
@@ -1922,7 +1924,8 @@
         'https://ik.imagekit.io/7zyxg26dj/IMG_2502.HEIC',
         'https://ik.imagekit.io/7zyxg26dj/IMG_2806.PNG',
         'https://ik.imagekit.io/7zyxg26dj/IMG_4686.PNG',
-        'https://ik.imagekit.io/7zyxg26dj/IMG_3795.jpg'
+        'https://ik.imagekit.io/7zyxg26dj/IMG_3795.jpg',
+        'https://ik.imagekit.io/7zyxg26dj/IMG_3934%202.PNG?updatedAt=1796063417865'
       ],
       'branding': [
         'https://ik.imagekit.io/7zyxg26dj/Shot%20(4).png'
@@ -1934,7 +1937,7 @@
 
     // Maximum slot counts per project (we'll create slots on-demand for ux-ui, branding
     // and videos-animations so we don't show empty placeholders). 3d stays at 4; ux-ui/branding limited to 9; videos-animations limited to 5.
-    const MAX_SLOTS = (project === '3d') ? 4 : (project.startsWith('ux-ui') || project.startsWith('branding')) ? 9 : (project === 'videos-animations') ? 6 : 20;
+    const MAX_SLOTS = (project === '3d') ? 4 : (project.startsWith('ux-ui') || project.startsWith('branding')) ? 9 : (project === 'videos-animations') ? 6 : (project === 'posters-covers') ? 22 : (project === 'illustrations') ? 24 : 20;
 
     // Create placeholder slots for most projects. For ux-ui, branding and videos-animations we avoid creating
     // empty placeholder slots up-front so the grid only shows actual media.
@@ -2138,6 +2141,8 @@
         'https://ik.imagekit.io/7zyxg26dj/IMG_2511.PNG',
         'https://ik.imagekit.io/7zyxg26dj/IMG_4377%202.PNG', 
         'https://ik.imagekit.io/7zyxg26dj/IMG_4094%202.PNG',
+        'https://ik.imagekit.io/7zyxg26dj/IMG_0703%202.jpg?updatedAt=1796063409960',
+        'https://ik.imagekit.io/7zyxg26dj/IMG_3921.jpg?updatedAt=1796063410440',
       ]);
     }
 
@@ -2209,7 +2214,8 @@
         'https://ik.imagekit.io/7zyxg26dj/IMG_4686.PNG',
         'https://ik.imagekit.io/7zyxg26dj/IMG_3795.jpg',
         'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-01-09%20a%20las%2013.54.17.png',
-        'https://ik.imagekit.io/7zyxg26dj/IMG_4686.PNG'
+        'https://ik.imagekit.io/7zyxg26dj/IMG_4686.PNG',
+        'https://ik.imagekit.io/7zyxg26dj/IMG_3934%202.PNG?updatedAt=1796063417865'
       ]);
     }
 
