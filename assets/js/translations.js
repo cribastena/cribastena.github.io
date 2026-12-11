@@ -81,7 +81,7 @@ const TRANSLATIONS = {
     'contact.btn': 'Reach out',
 
     // Footer
-    'footer.copy': '© 2025 Candela Ribas. vanilla HTML, CSS y JS.',
+    'footer.copy': '© 2025 Candela Ribas. vanilla HTML, CSS and JS.',
     'footer.backToTop': 'Back to top',
 
     // Project Editor / Gallery page
@@ -91,6 +91,7 @@ const TRANSLATIONS = {
     'title.videos-animations': 'videos & animations',
     'title.posters-covers': 'posters & covers',
     'title.3d': '3d',
+    'title.illustrations': 'illustrations',
     'title.branding': 'branding',
     'title.branding-2': 'branding 2',
     'title.branding-3': 'branding 3',
@@ -102,7 +103,13 @@ const TRANSLATIONS = {
     'project.zampo.col3': 'Drawing from these insights, ZAMPO proposes an experience that merges discovery, gamification, and community through tools such as challenges, roulettes, custom filters, and social recommendations, transforming gastronomic exploration into a more engaging and social journey.',
     'project.zampo.conclusion': 'In conclusion, ZAMPO positions itself as an innovative alternative within the digital gastronomic ecosystem, aligned with the new behaviors and expectations of young users.',
     'project.monel.intro': 'Monel is a financial management app for travelers, designed to help organize and control money during trips. Conceived as an all-in-one solution, it integrates tools such as budget planning, real-time expense tracking, currency conversion, shared expense splitting, and personalized recommendations. Its goal is for users to enjoy their experiences without constantly worrying about money.',
+    'project.monel.col1': 'The project began with user research to identify travellers’ needs, behaviours and main financial challenges during trips. Different profiles were analysed, from backpackers and independent travellers to groups, families and professionals. The research revealed common issues such as losing track of expenses, managing multiple currencies and having to use several apps. Competitive analysis helped identify opportunities to develop a more complete and specialised solution.',
+    'project.monel.col2': 'Based on these findings, I developed the information architecture and user experience, prioritising intuitive navigation, a clear visual hierarchy and quick access to key features. The interface combines a clean, modern aesthetic with intuitive icons, data visualisations and vector illustrations. The visual identity reinforces an approachable, fresh and trustworthy personality.',
+    'project.monel.conclusion': 'The result is a digital experience that simplifies financial management during trips by bringing multiple tools together in a single accessible interface. Monel aims to give users greater control over their spending, make financial decision-making easier and turn every trip into a more organised, comfortable and stress-free experience.',
     'project.desafio.intro': 'Desafío Gourmet is an interactive quiz-style game that tests the user’s culinary knowledge and skills. Through a series of questions and decisions, the player faces different kitchen situations that determine their path and the final outcome.',
+    'project.desafio.col1': 'The idea is born from the combination of two concepts: knowledge and chaos. The project explores what can happen when someone tries to prepare a recipe without the necessary skills: will they achieve a great result, or end up causing a culinary disaster?',
+    'project.desafio.col2': 'Starting from this premise, I developed an experience based on interactive questions and a branching narrative, where every answer leads to different paths and endings. The game structure is designed to keep the user curious, encourage participation and make every decision shape how the experience unfolds.',
+    'project.desafio.conclusion': 'The result is a playful concept that combines humour, decision-making and interaction, turning a conventional quiz into a dynamic, personalised experience. Desafío Gourmet invites users to put their culinary skills to the test and find out whether they are true chefs or complete chaos in the kitchen.',
     // Branding 2 (Dicrea)
     'project.dicrea.intro': 'The new identity of Dicrea: the university of design and creativity. A creative ecosystem where learning is experienced in an original, dynamic and professional way.',
     'project.dicrea.col1.title': 'Naming & tagline.',
@@ -113,18 +120,16 @@ const TRANSLATIONS = {
     'project.dicrea.col2.p2': 'Graphic language: Bold typography, expressive symbols and playful visual elements create a recognisable and flexible identity. Also combinating vibrant colours that reflects creativity, diversity, youth and innovation.',
     'project.dicrea.voice': 'The brand voice is inspirational, modern and approachable, combining youthful energy with professional credibility. Dicrea communicates with confidence and enthusiasm, encouraging students to explore new perspectives and challenge their creative limits.',
     // Branding 3 (BASSA)
-    'project.bassa.intro': 'BASSA is a ready-to-drink cocktail brand inspired by the energy, colours and Mediterranean spirit of Ibiza. Combining local ingredients, refreshing flavours and a playful visual identity, it brings the island’s carefree lifestyle into a vibrant and accessible drinking experience.',
+    'project.bassa.intro': 'BASSA is a ready-to-drink cocktail brand inspired by the energy, colours and summer lifestyle spirit of Ibiza. Combining local ingredients, refreshing flavours and a playful visual identity, it brings the island’s carefree lifestyle into a vibrant and accessible drinking experience.',
+    'project.bassa.concept.title': 'Brand concept.',
+    'project.bassa.concept.p': 'Innovative, refreshing and low-alcohol cocktails designed for a new generation of consumers who value convenience without compromising on flavour. BASSA embraces sustainability, authenticity, creativity and social connection, positioning itself as a playful and accessible alternative within the premium-inspired cocktail market.',
     'project.bassa.voice': 'BASSA communicates through an informal, friendly and playful tone of voice that reflects the brand’s youthful personality. Its communication is spontaneous, approachable and full of energy, encouraging people to connect, celebrate and enjoy the little moments.',
-    'project.bassa.merch': 'The brand experience also extends beyond the drink itself. Inspired by Ibiza’s beach culture and summer lifestyle, BASSA incorporates a collection of branded merchandise, including tote bags, beach towels and reusable glasses. These elements strengthen the brand’s identity across different touchpoints, turning it into a lifestyle concept that people can enjoy, share and take with them beyond the product.',
-    'project.bassa.sust': 'Sustainability is integrated into the brand through a conscious approach to both product and packaging. The use of locally sourced ingredients celebrates the flavours and identity of the Mediterranean, while recyclable packaging helps reduce the environmental impact of the product.',
     // Branding 4 (KineKick)
     'project.kinekick.intro': 'KineKick is a functional cereal brand designed for active adults who want to boost their energy and well-being from breakfast. Combining whole grains, plant-based proteins, vitamins and superfoods such as maca, ginseng and ashwagandha, it offers a nutritious alternative to traditional sugary cereals without compromising on flavour.',
-    'project.kinekick.voice': 'The brand personality is informal, confident and humorous. KineKick speaks to a young, active audience through playful communication and colourful, eye-catching designs that differentiate each flavour and stand out on the shelves.',
-    'project.kinekick.flavours': 'Flavours: Cocoa, Mixed Berries or peanut.',
-    'project.kinekick.target': 'Target: Active adults aged 18–45,  health-conscious consumers.',
-    'project.kinekick.positioning': 'Positioning: Breakfast alternative for an active lifestyle.',
-    'project.kinekick.values': 'Values: Energy, wellness, sustainability and creativity.',
-    'project.kinekick.personality': 'Personality: Dynamic, bold, playful and full of character.'
+    'project.kinekick.col.title': 'Naming & tagline',
+    'project.kinekick.col.p1': 'Naming – KineKick: A combination of Kinetic and Quick, inspired by movement, dynamism and an active lifestyle.',
+    'project.kinekick.col.p2': 'Tagline – “Feel the Kick”: A short, energetic statement that communicates the brand’s purpose: bringing an extra boost to everyday routines.',
+    'project.kinekick.voice': 'It is a bold and humorous brand, aimed at a young, active audience through playful communication and eye-catching designs that stand out on the shelves.'
   },
   es: {
     // Navegación
@@ -210,6 +215,7 @@ const TRANSLATIONS = {
     'title.videos-animations': 'vídeos & animación',
     'title.posters-covers': 'posters & portadas',
     'title.3d': '3d',
+    'title.illustrations': 'ilustraciones',
     'title.branding': 'branding',
     'title.branding-2': 'branding 2',
     'title.branding-3': 'branding 3',
@@ -221,7 +227,13 @@ const TRANSLATIONS = {
     'project.zampo.col3': 'A partir de estos hallazgos, ZAMPO propone una experiencia que integra descubrimiento, gamificación y comunidad mediante herramientas como retos, ruletas, filtros personalizados y recomendaciones sociales, convirtiendo la exploración gastronómica en una experiencia más entretenida y social.',
     'project.zampo.conclusion': 'Como conclusión, ZAMPO se posiciona como una alternativa innovadora dentro del ecosistema digital gastronómico, alineada con los nuevos comportamientos y expectativas de los usuarios jóvenes.',
     'project.monel.intro': 'Monel es una aplicación de gestión financiera para viajeros, diseñada para ayudar a organizar y controlar el dinero durante los viajes. Concebida como una solución todo en uno, integra herramientas como la planificación de presupuestos, el seguimiento de gastos en tiempo real, la conversión de divisas, la división de gastos compartidos y las recomendaciones personalizadas. Su objetivo es que los usuarios disfruten de sus experiencias sin preocuparse constantemente por el dinero.',
+    'project.monel.col1': 'El proyecto comenzó con una investigación de usuarios para identificar sus necesidades, comportamientos y principales dificultades financieras durante los viajes. Se analizaron diferentes perfiles, desde mochileros y viajeros independientes hasta grupos, familias y profesionales. La investigación reveló problemas comunes, como la pérdida de control sobre los gastos, la gestión de diferentes monedas y la necesidad de utilizar múltiples aplicaciones. El análisis de la competencia permitió identificar oportunidades para desarrollar una solución más completa y especializada.',
+    'project.monel.col2': 'A partir de estos hallazgos, desarrollé la arquitectura de la información y la experiencia de usuario, priorizando una navegación intuitiva, una jerarquía visual clara y el acceso rápido a las funcionalidades principales. La interfaz combina una estética limpia y moderna con iconos intuitivos, visualizaciones de datos e ilustraciones vectoriales. La identidad visual refuerza una personalidad cercana, fresca y confiable.',
+    'project.monel.conclusion': 'El resultado es una experiencia digital que simplifica la gestión financiera durante los viajes mediante la integración de múltiples herramientas en una única interfaz accesible. Monel busca ofrecer a los usuarios un mayor control sobre sus gastos, facilitar la toma de decisiones financieras y convertir cada viaje en una experiencia más organizada, cómoda y libre de estrés.',
     'project.desafio.intro': 'Desafío Gourmet es un juego interactivo en formato test que pone a prueba los conocimientos y las habilidades culinarias del usuario. A través de una serie de preguntas y decisiones, el jugador se enfrenta a diferentes situaciones en la cocina que determinarán su recorrido y el desenlace final.',
+    'project.desafio.col1': 'La idea nace de la combinación de dos conceptos: conocimiento y caos. El proyecto explora qué puede suceder cuando alguien intenta preparar una receta sin tener los conocimientos necesarios: ¿conseguirá un buen resultado o terminará provocando un desastre culinario?',
+    'project.desafio.col2': 'A partir de esta premisa, desarrollé una experiencia basada en preguntas interactivas y una narrativa ramificada, en la que cada respuesta conduce a diferentes caminos y finales. La estructura del juego busca mantener la curiosidad del usuario, fomentar su participación y hacer que cada decisión tenga un impacto en el desarrollo de la experiencia.',
+    'project.desafio.conclusion': 'El resultado es una propuesta lúdica que combina humor, toma de decisiones e interacción, transformando un test convencional en una experiencia dinámica y personalizada. Desafío Gourmet invita a los usuarios a poner a prueba sus habilidades culinarias y descubrir si son auténticos chefs o un auténtico caos en la cocina.',
     // Branding 2 (Dicrea)
     'project.dicrea.intro': 'La nueva identidad de Dicrea: la universidad de diseño y creatividad. Un ecosistema creativo donde el aprendizaje se vive de forma original, dinámica y profesional.',
     'project.dicrea.col1.title': 'Naming y tagline.',
@@ -232,18 +244,16 @@ const TRANSLATIONS = {
     'project.dicrea.col2.p2': 'Lenguaje gráfico: una tipografía audaz, símbolos expresivos y elementos visuales juguetones crean una identidad reconocible y flexible. También combinan colores vibrantes que reflejan creatividad, diversidad, juventud e innovación.',
     'project.dicrea.voice': 'La voz de marca es inspiradora, moderna y cercana, combinando energía juvenil con credibilidad profesional. Dicrea comunica con confianza y entusiasmo, animando a los estudiantes a explorar nuevas perspectivas y a desafiar sus límites creativos.',
     // Branding 3 (BASSA)
-    'project.bassa.intro': 'BASSA es una marca de cócteles ready-to-drink inspirada en la energía, los colores y el espíritu mediterráneo de Ibiza. Combinando ingredientes locales, sabores refrescantes y una identidad visual juguetona, traslada el estilo de vida despreocupado de la isla a una experiencia de bebida vibrante y accesible.',
+    'project.bassa.intro': 'BASSA es una marca de cócteles ready-to-drink inspirada en la energía, los colores y el espíritu del estilo de vida veraniego de Ibiza. Combinando ingredientes locales, sabores refrescantes y una identidad visual juguetona, traslada el estilo de vida despreocupado de la isla a una experiencia de bebida vibrante y accesible.',
+    'project.bassa.concept.title': 'Concepto de marca.',
+    'project.bassa.concept.p': 'Cócteles innovadores, refrescantes y bajos en alcohol diseñados para una nueva generación de consumidores que valoran la comodidad sin renunciar al sabor. BASSA apuesta por la sostenibilidad, la autenticidad, la creatividad y la conexión social, posicionándose como una alternativa juguetona y accesible dentro del mercado de cócteles de inspiración premium.',
     'project.bassa.voice': 'BASSA comunica a través de un tono informal, cercano y juguetón que refleja la personalidad juvenil de la marca. Su comunicación es espontánea, accesible y llena de energía, animando a la gente a conectar, celebrar y disfrutar de los pequeños momentos.',
-    'project.bassa.merch': 'La experiencia de marca también va más allá de la propia bebida. Inspirada en la cultura de playa y el estilo de vida veraniego de Ibiza, BASSA incorpora una colección de merchandising de marca, incluyendo tote bags, toallas de playa y vasos reutilizables. Estos elementos refuerzan la identidad de la marca en diferentes puntos de contacto, convirtiéndola en un concepto de estilo de vida que la gente puede disfrutar, compartir y llevarse más allá del producto.',
-    'project.bassa.sust': 'La sostenibilidad está integrada en la marca mediante un enfoque consciente tanto del producto como del packaging. El uso de ingredientes de proximidad celebra los sabores y la identidad del Mediterráneo, mientras que el packaging reciclable ayuda a reducir el impacto ambiental del producto.',
     // Branding 4 (KineKick)
     'project.kinekick.intro': 'KineKick es una marca de cereales funcionales diseñada para adultos activos que quieren potenciar su energía y bienestar desde el desayuno. Combinando cereales integrales, proteínas vegetales, vitaminas y superalimentos como maca, ginseng y ashwagandha, ofrece una alternativa nutritiva a los cereales azucarados tradicionales sin renunciar al sabor.',
-    'project.kinekick.voice': 'La personalidad de la marca es informal, segura de sí misma y con humor. KineKick se dirige a un público joven y activo a través de una comunicación juguetona y diseños coloridos y llamativos que diferencian cada sabor y destacan en las estanterías.',
-    'project.kinekick.flavours': 'Sabores: cacao, frutos rojos o cacahuete.',
-    'project.kinekick.target': 'Público objetivo: adultos activos de 18 a 45 años, consumidores preocupados por su salud.',
-    'project.kinekick.positioning': 'Posicionamiento: alternativa de desayuno para un estilo de vida activo.',
-    'project.kinekick.values': 'Valores: energía, bienestar, sostenibilidad y creatividad.',
-    'project.kinekick.personality': 'Personalidad: dinámica, atrevida, juguetona y llena de carácter.'
+    'project.kinekick.col.title': 'Naming y tagline',
+    'project.kinekick.col.p1': 'Naming – KineKick: una combinación de Kinetic y Quick, inspirada en el movimiento, el dinamismo y un estilo de vida activo.',
+    'project.kinekick.col.p2': 'Tagline – “Feel the Kick”: una frase breve y enérgica que comunica el propósito de la marca: aportar un impulso extra a las rutinas diarias.',
+    'project.kinekick.voice': 'Es una marca atrevida y con humor, dirigida a un público joven y activo a través de una comunicación juguetona y diseños llamativos que destacan en las estanterías.'
   }
 };
 

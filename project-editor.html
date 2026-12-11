@@ -510,11 +510,6 @@
       .zampo-col-img-wrap img.kinekick-mobile-extra {
         display: block;
       }
-      /* En móvil la foto repetida de arriba (split derecho) se oculta:
-         ya está emparejada abajo junto a IMG_4918 */
-      .kinekick-split .kinekick-image-wrap:last-child {
-        display: none;
-      }
     }
     /* Centered text under Dicrea column images */
     .dicrea-voice {
@@ -743,7 +738,7 @@
       display: grid;
       width: 100vw;
       margin-left: calc(50% - 50vw);
-      grid-template-columns: 1.15fr 1fr 1.15fr;  /* imagen izq / texto centro / imagen der */
+      grid-template-columns: 1.15fr 0.85fr 1.15fr;  /* imagen izq / IMG_4918 centro / imagen der */
       align-items: center;
     }
     .kinekick-split .kinekick-image-wrap {
@@ -828,7 +823,7 @@
         margin-bottom: 4rem;
         overflow: hidden;
       }
-      .bassa-banner-track {
+      .bassa-banner.bassa-banner-on .bassa-banner-track {
         width: max-content;
         animation: bassa-marquee 6s linear infinite;   /* mucho más rápido en móvil */
       }
@@ -896,7 +891,7 @@
       flex-wrap: nowrap;
       gap: 1.25rem;
       align-items: flex-start;
-      max-width: 1000px;
+      max-width: 1100px;
       margin: 0 auto 5rem auto;
       padding: 0 1rem;
       box-sizing: border-box;
@@ -1057,14 +1052,33 @@
     }
     @media (max-width: 768px) {
       .kinekick-split.kinekick-split-on {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
+        width: 100%;
+        margin-left: 0;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem 0.65rem;
         margin-bottom: 3.5rem;
-        padding: 0 1.75rem;
+        padding: 0 0.75rem;
+        align-items: center;
       }
       .kinekick-split .kinekick-image-wrap {
         max-width: 88%;
         margin: 0 auto;
+      }
+      /* Móvil: 13.23.59 a la izquierda y 11.03.58 a la derecha en la primera fila */
+      .kinekick-split .kinekick-image-wrap:nth-child(3) {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .kinekick-split .kinekick-image-wrap:nth-child(1) {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      /* Móvil: IMG_4918 debajo de ambas, centrada y más reducida */
+      .kinekick-split .kinekick-image-wrap:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: 50%;
+        margin: 0.25rem auto 0 auto;
       }
       .kinekick-split .kinekick-specs p {
         font-size: 0.92rem;
@@ -1128,11 +1142,8 @@
       <div class="kinekick-image-wrap" title="Clic para ampliar">
         <img src="https://ik.imagekit.io/5dtde8xj3/Captura%20de%20pantalla%202026-11-03%20a%20las%2011.03.58%201.png" alt="KineKick Detail 1" />
       </div>
-      <div class="kinekick-specs">
-        <p data-i18n="project.kinekick.target"><strong>Target:</strong> Active adults aged 18–45,  health-conscious consumers.</p>
-        <p data-i18n="project.kinekick.positioning"><strong>Positioning:</strong> Breakfast alternative for an active lifestyle.</p>
-        <p data-i18n="project.kinekick.values"><strong>Values:</strong> Energy, wellness, sustainability and creativity.</p>
-        <p data-i18n="project.kinekick.personality"><strong>Personality:</strong> Dynamic, bold, playful and full of character.</p>
+      <div class="kinekick-image-wrap" title="Clic para ampliar">
+        <img src="https://ik.imagekit.io/7zyxg26dj/IMG_4918.PNG" alt="KineKick Naming" />
       </div>
       <div class="kinekick-image-wrap" title="Clic para ampliar">
         <img src="https://ik.imagekit.io/5dtde8xj3/Captura%20de%20pantalla%202026-11-03%20a%20las%2013.23.59%201.png" alt="KineKick Detail 2" />
@@ -1195,16 +1206,8 @@
     <div class="bassa-voice" id="bassa-voice">
       <p data-i18n="project.bassa.voice">BASSA communicates through an informal, friendly and playful tone of voice that reflects the brand's youthful personality. Its communication is spontaneous, approachable and full of energy, encouraging people to connect, celebrate and enjoy the little moments.</p>
     </div>
-    <!-- BASSA: merchandising (el GIF mockup ahora vive dentro del masonry, entre los dos textos) -->
-    <div class="bassa-text" id="bassa-text-merch">
-      <p data-i18n="project.bassa.merch">The brand experience also extends beyond the drink itself. Inspired by Ibiza's beach culture and summer lifestyle, BASSA incorporates a collection of branded merchandise, including tote bags, beach towels and reusable glasses. These elements strengthen the brand's identity across different touchpoints, turning it into a lifestyle concept that people can enjoy, share and take with them beyond the product.</p>
-    </div>
     <!-- BASSA: masonry photo grid -->
     <div class="bassa-masonry" id="bassa-masonry"></div>
-    <!-- BASSA: sustainability text (después del masonry, antes del carrusel) -->
-    <div class="bassa-text" id="bassa-text-sust">
-      <p data-i18n="project.bassa.sust">Sustainability is integrated into the brand through a conscious approach to both product and packaging. The use of locally sourced ingredients celebrates the flavours and identity of the Mediterranean, while recyclable packaging helps reduce the environmental impact of the product.</p>
-    </div>
     <!-- BASSA: infinite carousel (6 imágenes) -->
     <div class="bassa-carousel" id="bassa-carousel">
       <button type="button" class="kinekick-carousel-btn" id="bassa-prev" aria-label="Previous image">
@@ -1241,7 +1244,7 @@
         <img src="https://ik.imagekit.io/5dtde8xj3/Group%2010.png" alt="KineKick Visual identity" loading="lazy" />
       </div>
       <div class="kinekick-voice">
-        <p data-i18n="project.kinekick.voice">The brand personality is informal, confident and humorous. KineKick speaks to a young, active audience through playful communication and colourful, eye-catching designs that differentiate each flavour and stand out on the shelves.</p>
+        <p data-i18n="project.kinekick.voice">It is a bold and humorous brand, aimed at a young, active audience through playful communication and eye-catching designs that stand out on the shelves.</p>
       </div>
       <div class="kinekick-carousel">
         <button type="button" class="kinekick-carousel-btn" id="kinekick-prev" aria-label="Previous image">
@@ -1321,19 +1324,19 @@
       // project-specific columns (research + UX/UI design).
       const columnsTextMap = {
         'ux-ui-2': [
-          'El proyecto comenzó con una investigación de usuarios para identificar sus necesidades, comportamientos y principales dificultades financieras durante los viajes. Se analizaron diferentes perfiles, desde mochileros y viajeros independientes hasta grupos, familias y profesionales. La investigación reveló problemas comunes, como la pérdida de control sobre los gastos, la gestión de diferentes monedas y la necesidad de utilizar múltiples aplicaciones. El análisis de la competencia permitió identificar oportunidades para desarrollar una solución más completa y especializada.',
-          'A partir de estos hallazgos, desarrollé la arquitectura de la información y la experiencia de usuario, priorizando una navegación intuitiva, una jerarquía visual clara y el acceso rápido a las funcionalidades principales. La interfaz combina una estética limpia y moderna con iconos intuitivos, visualizaciones de datos e ilustraciones vectoriales. La identidad visual refuerza una personalidad cercana, fresca y confiable.'
+          { key: 'project.monel.col1', text: 'El proyecto comenzó con una investigación de usuarios para identificar sus necesidades, comportamientos y principales dificultades financieras durante los viajes. Se analizaron diferentes perfiles, desde mochileros y viajeros independientes hasta grupos, familias y profesionales. La investigación reveló problemas comunes, como la pérdida de control sobre los gastos, la gestión de diferentes monedas y la necesidad de utilizar múltiples aplicaciones. El análisis de la competencia permitió identificar oportunidades para desarrollar una solución más completa y especializada.' },
+          { key: 'project.monel.col2', text: 'A partir de estos hallazgos, desarrollé la arquitectura de la información y la experiencia de usuario, priorizando una navegación intuitiva, una jerarquía visual clara y el acceso rápido a las funcionalidades principales. La interfaz combina una estética limpia y moderna con iconos intuitivos, visualizaciones de datos e ilustraciones vectoriales. La identidad visual refuerza una personalidad cercana, fresca y confiable.' }
         ],
         'ux-ui-3': [
-          'La idea nace de la combinación de dos conceptos: conocimiento y caos. El proyecto explora qué puede suceder cuando alguien intenta preparar una receta sin tener los conocimientos necesarios: ¿conseguirá un buen resultado o terminará provocando un desastre culinario?',
-          'A partir de esta premisa, desarrollé una experiencia basada en preguntas interactivas y una narrativa ramificada, en la que cada respuesta conduce a diferentes caminos y finales. La estructura del juego busca mantener la curiosidad del usuario, fomentar su participación y hacer que cada decisión tenga un impacto en el desarrollo de la experiencia.'
+          { key: 'project.desafio.col1', text: 'La idea nace de la combinación de dos conceptos: conocimiento y caos. El proyecto explora qué puede suceder cuando alguien intenta preparar una receta sin tener los conocimientos necesarios: ¿conseguirá un buen resultado o terminará provocando un desastre culinario?' },
+          { key: 'project.desafio.col2', text: 'A partir de esta premisa, desarrollé una experiencia basada en preguntas interactivas y una narrativa ramificada, en la que cada respuesta conduce a diferentes caminos y finales. La estructura del juego busca mantener la curiosidad del usuario, fomentar su participación y hacer que cada decisión tenga un impacto en el desarrollo de la experiencia.' }
         ]
       };
       const columnsEl = document.getElementById('zampo-showcase');
       const columnsElInner = columnsEl ? columnsEl.querySelector('.zampo-columns') : null;
       if(columnsElInner && columnsTextMap[project]){
         columnsElInner.innerHTML = columnsTextMap[project]
-          .map(text => '<div class="zampo-col"><p>' + text + '</p></div>')
+          .map(item => '<div class="zampo-col"><p data-i18n="' + item.key + '">' + item.text + '</p></div>')
           .join('');
         columnsElInner.style.gridTemplateColumns = 'repeat(' + columnsTextMap[project].length + ', 1fr)';
       }
@@ -1361,6 +1364,7 @@
             'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-10-28%20a%20las%2011.22.13.png',
             'https://ik.imagekit.io/7zyxg26dj/Shot%20(9).png'
           ],
+          conclusionKey: 'project.monel.conclusion',
           conclusionText: 'El resultado es una experiencia digital que simplifica la gestión financiera durante los viajes mediante la integración de múltiples herramientas en una única interfaz accesible. Monel busca ofrecer a los usuarios un mayor control sobre sus gastos, facilitar la toma de decisiones financieras y convertir cada viaje en una experiencia más organizada, cómoda y libre de estrés.'
         },
         'ux-ui-3': {
@@ -1368,6 +1372,7 @@
             'https://ik.imagekit.io/7zyxg26dj/Shot%20(10).png',
             null // only one image for Desafío Gourmet; second one removed
           ],
+          conclusionKey: 'project.desafio.conclusion',
           conclusionText: 'El resultado es una propuesta lúdica que combina humor, toma de decisiones e interacción, transformando un test convencional en una experiencia dinámica y personalizada. Desafío Gourmet invita a los usuarios a poner a prueba sus habilidades culinarias y descubrir si son auténticos chefs o un auténtico caos en la cocina.'
         }
       };
@@ -1388,7 +1393,11 @@
         }
         const conclusionP = showcaseEl.querySelector('.zampo-conclusion-text p');
         if(conclusionP){
-          conclusionP.removeAttribute('data-i18n');
+          if(mediaInfo.conclusionKey){
+            conclusionP.setAttribute('data-i18n', mediaInfo.conclusionKey);
+          } else {
+            conclusionP.removeAttribute('data-i18n');
+          }
           conclusionP.textContent = mediaInfo.conclusionText;
         }
         // Conclusion: centered text, pulled up; no side image for Monel
@@ -1489,7 +1498,7 @@
         introElB.style.display = 'block';
         const brandingIntroMap = {
           'branding-2': 'La nueva identidad de Dicrea: la universidad de diseño y creatividad. Un ecosistema creativo donde el aprendizaje se vive de forma original, dinámica y profesional.',
-          'branding-3': 'BASSA es una marca de cócteles ready-to-drink inspirada en la energía, los colores y el espíritu mediterráneo de Ibiza. Combinando ingredientes locales, sabores refrescantes y una identidad visual juguetona, traslada el estilo de vida despreocupado de la isla a una experiencia de bebida vibrante y accesible.',
+          'branding-3': 'BASSA es una marca de cócteles ready-to-drink inspirada en la energía, los colores y el espíritu del estilo de vida veraniego de Ibiza. Combinando ingredientes locales, sabores refrescantes y una identidad visual juguetona, traslada el estilo de vida despreocupado de la isla a una experiencia de bebida vibrante y accesible.',
           'branding-4': 'KineKick es una marca de cereales funcionales diseñada para adultos activos que quieren potenciar su energía y bienestar desde el desayuno. Combinando cereales integrales, proteínas vegetales, vitaminas y superalimentos como maca, ginseng y ashwagandha, ofrece una alternativa nutritiva a los cereales azucarados tradicionales sin renunciar al sabor.',
         };
         const brandingIntroI18n = {
@@ -1541,9 +1550,7 @@
         const bassaBanner = document.getElementById('bassa-banner');
         const bassaVoice = document.getElementById('bassa-voice');
         const bassaMedia = document.getElementById('bassa-media');
-        const bassaMerch = document.getElementById('bassa-text-merch');
         const bassaMasonry = document.getElementById('bassa-masonry');
-        const bassaSust = document.getElementById('bassa-text-sust');
         const bassaCarousel = document.getElementById('bassa-carousel');
         const isBassa = (project === 'branding-3');
         if(bassaBanner){
@@ -1551,30 +1558,38 @@
           else { bassaBanner.classList.remove('bassa-banner-on'); }
         }
         // Toggle de bloques BASSA
-        [bassaVoice, bassaMedia, bassaMerch, bassaMasonry, bassaSust, bassaCarousel].forEach(el => {
+        [bassaVoice, bassaMedia, bassaMasonry, bassaCarousel].forEach(el => {
           if(el){ el.classList.toggle('bassa-on', isBassa); }
         });
-        // Masonry BASSA: rellenar una sola vez (5 imágenes, ratios originales)
+        // Masonry BASSA: rellenar una sola vez en 2 columnas (6 imágenes + 1 GIF, ratios originales)
         if(isBassa && bassaMasonry && !bassaMasonry.dataset.filled){
           bassaMasonry.dataset.filled = '1';
           bassaMasonry.innerHTML = [
-            [ // Columna 1 (izquierda) — 18.38.40 va segunda para que no quede abajo
+            [ // Columna 1 (izquierda)
               'https://ik.imagekit.io/7zyxg26dj/Soda%20Can%20With%20Different%20Label%203D%20Animated%20Mockup.GIF?updatedAt=1767701033871',
               'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-01-09%20a%20las%2018.38.40.png?updatedAt=1767981064488',
+              'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-01-09%20a%20las%2019.28.50.png?updatedAt=1767983836581',
               'https://ik.imagekit.io/7zyxg26dj/IMG_4172.jpg?updatedAt=1767868980669'
             ],
-            [ // Columna 2 (centro)
+            [ // Columna 2 (derecha)
               'https://ik.imagekit.io/7zyxg26dj/IMG_4109.PNG?updatedAt=1767872515128',
-              'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-01-09%20a%20las%2018.37.11.png?updatedAt=1767981059252',
-              'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-01-09%20a%20las%2019.28.50.png?updatedAt=1767983836581'
-            ],
-            [ // Columna 3 (derecha)
               'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-01-09%20a%20las%2018.36.53.png?updatedAt=1767981061849',
               'https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-01-09%20a%20las%2018.58.35.png?updatedAt=1767981554378'
             ]
           ].map(colImgs => '<div class="masonry-col">' +
-            colImgs.map(src => '<div class="masonry-slot"><img src="' + src + '" alt="BASSA gallery" loading="lazy" /></div>').join('') +
+            colImgs.map(src => '<div class="masonry-slot" title="Clic para ampliar"><img src="' + src + '" alt="BASSA gallery" loading="lazy" /></div>').join('') +
           '</div>').join('');
+          // Click-to-enlarge modal para las imágenes y el GIF del grid de BASSA
+          bassaMasonry.querySelectorAll('.masonry-slot img').forEach((img) => {
+            img.tabIndex = 0;
+            img.addEventListener('click', () => openImageModal(img));
+            img.addEventListener('keydown', (e) => {
+              if(e.key === 'Enter' || e.key === ' '){
+                e.preventDefault();
+                openImageModal(img);
+              }
+            });
+          });
         }
         // Carrusel infinito BASSA: rellenar una sola vez (6 imágenes, clones incluidos)
         if(isBassa && bassaCarousel && !bassaCarousel.dataset.filled){
@@ -1651,41 +1666,31 @@
               '<p data-i18n="project.dicrea.col2.p2">' + dicreaC.p2b + '</p>' +
               '<div class="zampo-col-img-wrap" title="Clic para ampliar"><img src="https://ik.imagekit.io/5dtde8xj3/Group%2026.png" alt="Dicrea Visual identity" /></div>' +
             '</div>',
-          // Branding 4 (KineKick): Naming & tagline a la izquierda, imagen a la derecha (mitad/mitad)
+          // Branding 4 (KineKick): Naming & tagline en una sola columna centrada (IMG_4918 pasó al split superior)
           'branding-4':
-            '<div class="zampo-col kinekick-col-img kinekick-col-img-left">' +
-              '<div class="zampo-col-img-wrap" title="Clic para ampliar"><img src="https://ik.imagekit.io/7zyxg26dj/IMG_4918.PNG" alt="KineKick Naming" loading="lazy" />' +
-              '<img class="kinekick-mobile-extra" src="https://ik.imagekit.io/5dtde8xj3/Captura%20de%20pantalla%202026-11-03%20a%20las%2013.23.59%201.png" alt="KineKick Detail" loading="lazy" /></div>' +
-            '</div>' +
             '<div class="zampo-col">' +
-              '<h3 class="zampo-col-title">Naming & tagline</h3>' +
-              '<p>Naming – KineKick: A combination of Kinetic and Quick, inspired by movement, dynamism and an active lifestyle.</p>' +
-              '<p>Tagline – “Feel the Kick”: A short, energetic statement that communicates the brand’s purpose: bringing an extra boost to everyday routines.</p>' +
+              '<h3 class="zampo-col-title" data-i18n="project.kinekick.col.title">' + i18n('project.kinekick.col.title', 'Naming & tagline') + '</h3>' +
+              '<p data-i18n="project.kinekick.col.p1">' + i18n('project.kinekick.col.p1', 'Naming – KineKick: A combination of Kinetic and Quick, inspired by movement, dynamism and an active lifestyle.') + '</p>' +
+              '<p data-i18n="project.kinekick.col.p2">' + i18n('project.kinekick.col.p2', 'Tagline – “Feel the Kick”: A short, energetic statement that communicates the brand’s purpose: bringing an extra boost to everyday routines.') + '</p>' +
             '</div>',
-          // Branding 3 (BASSA): dos columnas (concepto + identidad visual)
+          // Branding 3 (BASSA): una sola columna (concepto)
           'branding-3':
             '<div class="zampo-col">' +
-              '<h3 class="zampo-col-title">Brand concept.</h3>' +
-              '<p>Innovative, refreshing and low-alcohol cocktails designed for a new generation of consumers who value convenience without compromising on flavour. BASSA embraces sustainability, authenticity, creativity and social connection, positioning itself as a playful and accessible alternative within the premium-inspired cocktail market.</p>' +
-            '</div>' +
-            '<div class="zampo-col">' +
-              '<h3 class="zampo-col-title">Visual identity.</h3>' +
-              '<p>Logo: Custom-designed Ruffles typeface, inspired by waves, bubbles and fluid movement.</p>' +
-              '<p>Isotype: A symbol created by merging the two “S” letters in the logo.</p>' +
-              '<p>Typography: Ruffles for personality and expressive headlines, paired with Caviar Dreams for clarity and readability.</p>' +
-              '<p>Colour palette: Vibrant colours inspired by cocktail flavours, balanced with pastel tones and contrasting accents.</p>' +
+              '<h3 class="zampo-col-title" data-i18n="project.bassa.concept.title">' + i18n('project.bassa.concept.title', 'Brand concept.') + '</h3>' +
+              '<p data-i18n="project.bassa.concept.p">' + i18n('project.bassa.concept.p', 'Innovative, refreshing and low-alcohol cocktails designed for a new generation of consumers who value convenience without compromising on flavour. BASSA embraces sustainability, authenticity, creativity and social connection, positioning itself as a playful and accessible alternative within the premium-inspired cocktail market.') + '</p>' +
             '</div>'
         };
         if(colsEl){
           if(project === 'branding-4'){
-            // KineKick: texto a la izquierda (mitad) + imagen a la derecha (mitad)
+            // KineKick: una única columna centrada
             colsEl.innerHTML = brandingColsHTMLMap['branding-4'];
-            colsEl.style.gridTemplateColumns = '1fr 1fr';
-            colsEl.style.alignItems = 'center';
+            colsEl.style.gridTemplateColumns = '1fr';
+            colsEl.style.maxWidth = '880px';
           } else if(project === 'branding-3'){
-            // BASSA: dos columnas iguales (la antigua columna 3 se elimina)
+            // BASSA: una única columna centrada
             colsEl.innerHTML = brandingColsHTMLMap['branding-3'];
-            colsEl.style.gridTemplateColumns = '1fr 1fr';
+            colsEl.style.gridTemplateColumns = '1fr';
+            colsEl.style.maxWidth = '880px';
           } else if(brandingColsHTMLMap[project]){
             // Columna 2 ocupa el ancho de las columnas 2 y 3 (ratio 1:2)
             colsEl.innerHTML = brandingColsHTMLMap[project];
@@ -2404,9 +2409,9 @@
     });
   });
 
-  // Enable click-to-enlarge modal for KineKick visual identity image
+  // Enable click-to-enlarge modal for KineKick split & visual identity images
   // (excepto Group 10.png, que debe permanecer sin ampliación)
-  document.querySelectorAll('.kinekick-visual-img-wrap img').forEach((kImg) => {
+  document.querySelectorAll('.kinekick-image-wrap img, .kinekick-visual-img-wrap img').forEach((kImg) => {
     if(kImg.src.includes('Group%2010.png') || kImg.src.includes('Group 10.png')) return;
     kImg.tabIndex = 0;
     kImg.addEventListener('click', () => openImageModal(kImg));
