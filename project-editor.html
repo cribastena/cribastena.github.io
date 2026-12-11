@@ -474,6 +474,19 @@
       object-fit: contain;
       background: transparent;
     }
+    /* Dicrea (branding-2): reducir ligeramente Group 26.png y reducir image 11.png en móvil */
+    .editor.project-branding-2 .zampo-col-wide .zampo-col-img-wrap {
+      max-width: 78%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 768px) {
+      .editor.project-branding-2 .zampo-col:first-child .zampo-col-img-wrap {
+        max-width: 65%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
     /* KineKick (branding-4): image occupies the full right column */
     .editor.project-branding-4 .zampo-columns {
       max-width: 1200px;
@@ -1225,15 +1238,13 @@
     <div class="dicrea-voice" id="dicrea-voice" style="display:none;"></div>
     <div class="dicrea-columns" id="dicrea-columns" style="display:none;">
       <div class="dicrea-text-col">
-        <h3 class="dicrea-col-title">Naming y tagline.</h3>
+        <h3 class="dicrea-col-title">Naming.</h3>
         <p>Naming – DICREA: una combinación de diseño, innovación y creatividad. Los dos puntos finales simbolizan apertura, continuidad y las infinitas posibilidades que empiezan con Dicrea.</p>
-        <p>Tagline – “Dicrea tu propia idea”: una expresión lúdica que anima a los estudiantes a crear, experimentar y desarrollar sus propias ideas.</p>
         <div class="dicrea-col-img-wrap" title="Clic para ampliar"><img src="https://ik.imagekit.io/5dtde8xj3/image%2011.png" alt="Dicrea Naming" loading="lazy" /></div>
       </div>
       <div class="dicrea-text-col">
         <h3 class="dicrea-col-title">Identidad visual.</h3>
-        <p>Logotipo y símbolos: un sistema visual distintivo inspirado en las letras del nombre y sus dos puntos. Cada grado tiene su propio símbolo, formando una cara juguetona que aporta personalidad y consistencia a la identidad.</p>
-        <p>Lenguaje gráfico: una tipografía audaz, símbolos expresivos y elementos visuales juguetones crean una identidad reconocible y flexible. También combinan colores vibrantes que reflejan creatividad, diversidad, juventud e innovación.</p>
+        <p>Logotipo y símbolos: un sistema visual distintivo inspirado en las letras del nombre y sus dos puntos. Cada grado tiene su propio símbolo, formando una cara, aportando personalidad y consistencia a la identidad.</p>
         <div class="dicrea-col-img-wrap" title="Clic para ampliar"><img src="https://ik.imagekit.io/5dtde8xj3/Group%2026.png" alt="Dicrea Visual identity" loading="lazy" /></div>
       </div>
     </div>
@@ -1630,40 +1641,29 @@
         };
         const colsEl = showcaseElB.querySelector('.zampo-columns');
         // Branding 2 (Dicrea): bilingual columns (ES fallback / EN via data-i18n)
-        const dicreaCol1TitleEs = 'Naming y tagline.';
-        const dicreaCol1TitleEn = 'Naming & tagline.';
+        const dicreaCol1TitleEs = 'Naming.';
         const dicreaCol1P1Es = 'Naming – DICREA: una combinación de diseño, innovación y creatividad. Los dos puntos finales simbolizan apertura, continuidad y las infinitas posibilidades que empiezan con Dicrea.';
-        const dicreaCol1P1En = 'Naming – DICREA: A combination of diseño, innovación and creatividad. The two final dots symbolise openness, continuity and the endless possibilities that begin with Dicrea.';
-        const dicreaCol1P2Es = 'Tagline – “Dicrea tu propia idea”: una expresión lúdica que anima a los estudiantes a crear, experimentar y desarrollar sus propias ideas.';
-        const dicreaCol1P2En = 'Tagline – “Dicrea tu propia idea”: A playful expression encouraging students to create, experiment and develop their own ideas.';
         const dicreaCol2TitleEs = 'Identidad visual.';
-        const dicreaCol2TitleEn = 'Visual identity.';
-        const dicreaCol2P1Es = 'Logotipo y símbolos: un sistema visual distintivo inspirado en las letras del nombre y sus dos puntos. Cada grado tiene su propio símbolo, formando una cara juguetona que aporta personalidad y consistencia a la identidad.';
-        const dicreaCol2P1En = 'Logo & symbols: A distinctive visual system inspired by the letters of the name and its two dots. Each degree has its own symbol, forming a playful face that brings personality and consistency to the identity.';
-        const dicreaCol2P2Es = 'Lenguaje gráfico: una tipografía audaz, símbolos expresivos y elementos visuales juguetones crean una identidad reconocible y flexible. También combinan colores vibrantes que reflejan creatividad, diversidad, juventud e innovación.';
-        const dicreaCol2P2En = 'Graphic language: Bold typography, expressive symbols and playful visual elements create a recognisable and flexible identity. Also combinating vibrant colours that reflects creativity, diversity, youth and innovation.';
-        const dicreaIsEn = typeof getCurrentLanguage === 'function' && getCurrentLanguage() === 'en';
+        const dicreaCol2P1Es = 'Logotipo y símbolos: un sistema visual distintivo inspirado en las letras del nombre y sus dos puntos. Cada grado tiene su propio símbolo, formando una cara, aportando personalidad y consistencia a la identidad.';
         // Toma el texto del diccionario bilingüe si existe; si no, usa el fallback ES
         const i18n = (key, fallback) => {
           const dict = (window.TRANSLATIONS && window.TRANSLATIONS[(typeof getCurrentLanguage === 'function' ? getCurrentLanguage() : 'es')]) || null;
           return (dict && dict[key] !== undefined) ? dict[key] : fallback;
         };
         const dicreaC = {
-          t1: i18n('project.dicrea.col1.title', dicreaCol1TitleEs), p1a: i18n('project.dicrea.col1.p1', dicreaCol1P1Es), p1b: i18n('project.dicrea.col1.p2', dicreaCol1P2Es),
-          t2: i18n('project.dicrea.col2.title', dicreaCol2TitleEs), p2a: i18n('project.dicrea.col2.p1', dicreaCol2P1Es), p2b: i18n('project.dicrea.col2.p2', dicreaCol2P2Es)
+          t1: i18n('project.dicrea.col1.title', dicreaCol1TitleEs), p1a: i18n('project.dicrea.col1.p1', dicreaCol1P1Es),
+          t2: i18n('project.dicrea.col2.title', dicreaCol2TitleEs), p2a: i18n('project.dicrea.col2.p1', dicreaCol2P1Es)
         };
         const brandingColsHTMLMap = {
           'branding-2':
             '<div class="zampo-col">' +
               '<h3 class="zampo-col-title" data-i18n="project.dicrea.col1.title">' + dicreaC.t1 + '</h3>' +
               '<p data-i18n="project.dicrea.col1.p1">' + dicreaC.p1a + '</p>' +
-              '<p data-i18n="project.dicrea.col1.p2">' + dicreaC.p1b + '</p>' +
               '<div class="zampo-col-img-wrap" title="Clic para ampliar"><img src="https://ik.imagekit.io/5dtde8xj3/image%2011.png" alt="Dicrea Naming" /></div>' +
             '</div>' +
             '<div class="zampo-col zampo-col-wide">' +
               '<h3 class="zampo-col-title" data-i18n="project.dicrea.col2.title">' + dicreaC.t2 + '</h3>' +
               '<p data-i18n="project.dicrea.col2.p1">' + dicreaC.p2a + '</p>' +
-              '<p data-i18n="project.dicrea.col2.p2">' + dicreaC.p2b + '</p>' +
               '<div class="zampo-col-img-wrap" title="Clic para ampliar"><img src="https://ik.imagekit.io/5dtde8xj3/Group%2026.png" alt="Dicrea Visual identity" /></div>' +
             '</div>',
           // Branding 4 (KineKick): Naming & tagline en una sola columna centrada (IMG_4918 pasó al split superior)

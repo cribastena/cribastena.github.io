@@ -112,12 +112,10 @@ const TRANSLATIONS = {
     'project.desafio.conclusion': 'The result is a playful concept that combines humour, decision-making and interaction, turning a conventional quiz into a dynamic, personalised experience. Desafío Gourmet invites users to put their culinary skills to the test and find out whether they are true chefs or complete chaos in the kitchen.',
     // Branding 2 (Dicrea)
     'project.dicrea.intro': 'The new identity of Dicrea: the university of design and creativity. A creative ecosystem where learning is experienced in an original, dynamic and professional way.',
-    'project.dicrea.col1.title': 'Naming & tagline.',
+    'project.dicrea.col1.title': 'Naming.',
     'project.dicrea.col1.p1': 'Naming – DICREA: A combination of diseño, innovación and creatividad. The two final dots symbolise openness, continuity and the endless possibilities that begin with Dicrea.',
-    'project.dicrea.col1.p2': 'Tagline – “Dicrea tu propia idea”: A playful expression encouraging students to create, experiment and develop their own ideas.',
     'project.dicrea.col2.title': 'Visual identity.',
-    'project.dicrea.col2.p1': 'Logo & symbols: A distinctive visual system inspired by the letters of the name and its two dots. Each degree has its own symbol, forming a playful face that brings personality and consistency to the identity.',
-    'project.dicrea.col2.p2': 'Graphic language: Bold typography, expressive symbols and playful visual elements create a recognisable and flexible identity. Also combinating vibrant colours that reflects creativity, diversity, youth and innovation.',
+    'project.dicrea.col2.p1': 'Logo & symbols: A distinctive visual system inspired by the letters of the name and its two dots. Each degree has its own symbol, forming a face, bringing personality and consistency to the identity.',
     'project.dicrea.voice': 'The brand voice is inspirational, modern and approachable, combining youthful energy with professional credibility. Dicrea communicates with confidence and enthusiasm, encouraging students to explore new perspectives and challenge their creative limits.',
     // Branding 3 (BASSA)
     'project.bassa.intro': 'BASSA is a ready-to-drink cocktail brand inspired by the energy, colours and summer lifestyle spirit of Ibiza. Combining local ingredients, refreshing flavours and a playful visual identity, it brings the island’s carefree lifestyle into a vibrant and accessible drinking experience.',
@@ -236,12 +234,10 @@ const TRANSLATIONS = {
     'project.desafio.conclusion': 'El resultado es una propuesta lúdica que combina humor, toma de decisiones e interacción, transformando un test convencional en una experiencia dinámica y personalizada. Desafío Gourmet invita a los usuarios a poner a prueba sus habilidades culinarias y descubrir si son auténticos chefs o un auténtico caos en la cocina.',
     // Branding 2 (Dicrea)
     'project.dicrea.intro': 'La nueva identidad de Dicrea: la universidad de diseño y creatividad. Un ecosistema creativo donde el aprendizaje se vive de forma original, dinámica y profesional.',
-    'project.dicrea.col1.title': 'Naming y tagline.',
+    'project.dicrea.col1.title': 'Naming.',
     'project.dicrea.col1.p1': 'Naming – DICREA: una combinación de diseño, innovación y creatividad. Los dos puntos finales simbolizan apertura, continuidad y las infinitas posibilidades que empiezan con Dicrea.',
-    'project.dicrea.col1.p2': 'Tagline – “Dicrea tu propia idea”: una expresión lúdica que anima a los estudiantes a crear, experimentar y desarrollar sus propias ideas.',
     'project.dicrea.col2.title': 'Identidad visual.',
-    'project.dicrea.col2.p1': 'Logotipo y símbolos: un sistema visual distintivo inspirado en las letras del nombre y sus dos puntos. Cada grado tiene su propio símbolo, formando una cara juguetona que aporta personalidad y consistencia a la identidad.',
-    'project.dicrea.col2.p2': 'Lenguaje gráfico: una tipografía audaz, símbolos expresivos y elementos visuales juguetones crean una identidad reconocible y flexible. También combinan colores vibrantes que reflejan creatividad, diversidad, juventud e innovación.',
+    'project.dicrea.col2.p1': 'Logotipo y símbolos: un sistema visual distintivo inspirado en las letras del nombre y sus dos puntos. Cada grado tiene su propio símbolo, formando una cara, aportando personalidad y consistencia a la identidad.',
     'project.dicrea.voice': 'La voz de marca es inspiradora, moderna y cercana, combinando energía juvenil con credibilidad profesional. Dicrea comunica con confianza y entusiasmo, animando a los estudiantes a explorar nuevas perspectivas y a desafiar sus límites creativos.',
     // Branding 3 (BASSA)
     'project.bassa.intro': 'BASSA es una marca de cócteles ready-to-drink inspirada en la energía, los colores y el espíritu del estilo de vida veraniego de Ibiza. Combinando ingredientes locales, sabores refrescantes y una identidad visual juguetona, traslada el estilo de vida despreocupado de la isla a una experiencia de bebida vibrante y accesible.',
