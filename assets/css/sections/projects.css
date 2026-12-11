@@ -90,7 +90,14 @@
 
 @media (min-width: 1024px) {
 	.projects-grid {
-		grid-template-columns: repeat(3, 1fr);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-lg);
+	}
+	/* Cada tarjeta ocupa 1/3 del ancho menos los gaps */
+	.projects-grid .project-card {
+		flex: 0 0 calc((100% - 2 * var(--space-lg)) / 3);
 	}
 }
 

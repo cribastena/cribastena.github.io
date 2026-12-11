@@ -69,6 +69,22 @@
     /* Hide upload area so only grid, title, and back button are visible */
     .upload-area { display: none; }
     .upload-area.dragover { border-color: #888; background: rgba(0,0,0,0.02); }
+    /* Ilustraciones: sin cuadros vacíos para añadir imágenes */
+    .editor.project-illustrations .preview-slot.empty { display: none !important; }
+    /* Ilustraciones: la imagen IMG_3934 ocupa el doble de ancho (rompe la columna) */
+    .editor.project-illustrations .preview-slot:has(img[src*="IMG_3934"]) {
+      column-span: all;
+      -webkit-column-span: all;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .editor.project-illustrations .preview-slot:has(img[src*="IMG_3934"]) img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto;
+    }
     /* Masonry-like layout using CSS columns (flowed columns behave like bricks) */
     .previews {
       /* number of columns — we'll change responsively below */
@@ -356,6 +372,111 @@
     .editor.project-ux-ui-3 .project-title-logo {
       max-width: 380px;
       max-height: 130px;
+    }
+    /* Branding 1 (ZAMPO): logo más pegado arriba (también en móvil) */
+    .editor.project-branding-1 .section-title.has-logo-title {
+      margin-top: 2.75rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 640px) {
+      .editor.project-branding-1 .section-title.has-logo-title {
+        margin-top: 3.25rem;
+        margin-bottom: 1.5rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .editor.project-branding-1 .section-title.has-logo-title {
+        margin-top: 2.75rem;
+        margin-bottom: 1.25rem;
+      }
+    }
+    /* Branding 1: masonry grid de imágenes (2 col móvil / 3 col escritorio).
+       Cada celda ocupa su sitio mediante grid-row span calculado por JS:
+       así las imágenes nunca se superponen y mantienen sus proporciones. */
+    .zampo-image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 10px;
+      gap: clamp(1rem, 2.5vw, 1.75rem);
+      width: 100%;
+      max-width: 1150px;
+      margin: 0 auto 4.5rem auto;
+      padding: 0 0.5rem;
+      box-sizing: border-box;
+    }
+    @media (min-width: 641px) {
+      .zampo-image-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .zampo-image-grid .zampo-image-wrap {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      cursor: pointer;
+    }
+    /* Imagen horizontal: ocupa 2 columnas */
+    .zampo-image-grid .zampo-image-wrap.zampo-grid-wide {
+      grid-column: span 2;
+    }
+    .zampo-image-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      background: transparent;
+    }
+    @media (max-width: 640px) {
+      .zampo-image-grid {
+        gap: 0.9rem;
+        padding: 0 1.25rem;
+        margin-bottom: 3rem;
+      }
+    }
+    /* Branding 1: menos espacio entre el grid y la conclusión (con su imagen lateral) */
+    .editor.project-branding-1 .zampo-conclusion-wrap {
+      margin-top: 2.5rem;
+    }
+    /* Tipografía unificada para todos los textos del proyecto */
+    .zampo-col p,
+    .zampo-conclusion-text p {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #333;
+      margin: 0;
+      font-weight: 400;
+    }
+    /* Branding 1: párrafo resumen centrado */
+    .editor.project-branding-1 .zampo-col p {
+      text-align: center;
+    }
+    /* Branding 1: vídeo dentro del grid y vídeo 'Case study' debajo del texto */
+    .zampo-image-grid video,
+    .zampo-case-video video {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: transparent;
+      object-fit: contain;
+    }
+    .zampo-image-grid .zampo-video-cell {
+      margin: 0;
+      cursor: pointer;
+    }
+    .zampo-case-video {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto 4rem auto;
+      padding: 0 1rem;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+    .zampo-case-video video {
+      transition: transform 0.3s ease;
+    }
+    .zampo-case-video video:hover {
+      transform: translateY(-4px);
     }
     /* Branding 3: logo tamaño correcto, menos margen superior */
     .editor.project-branding-3 .section-title.has-logo-title {
@@ -676,6 +797,13 @@
       }
       .zampo-secondary-images .zampo-image-wrap {
         margin-bottom: 3rem;
+      }
+      .zampo-secondary-images.zampo-image-grid .zampo-image-wrap {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 0;
       }
       .zampo-conclusion-wrap {
         flex-direction: column;
@@ -1176,6 +1304,8 @@
         <p data-i18n="project.zampo.col3">A partir de estos hallazgos, ZAMPO propone una experiencia que integra descubrimiento, gamificación y comunidad mediante herramientas como retos, ruletas, filtros personalizados y recomendaciones sociales, convirtiendo la exploración gastronómica en una experiencia más entretenida y social.</p>
       </div>
     </div>
+    <!-- Branding 1: vídeo Case study debajo del texto resumen -->
+    <div class="zampo-case-video" id="zampo-case-video"></div>
     <div class="zampo-secondary-images" id="zampo-secondary">
       <div class="zampo-image-wrap" title="Clic para ampliar">
         <img src="https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-10-27%20a%20las%2020.27.54.png" alt="ZAMPO Process" class="zampo-featured-img" />
@@ -1473,6 +1603,97 @@
           // OJO: NO remover data-i18n — la conclusión debe traducirse con el idioma
           const mediaElZ = showcaseElZ.querySelector('.zampo-conclusion-media');
           if(mediaElZ){ mediaElZ.style.display = ''; }
+        }
+
+        // Branding 1: un solo párrafo resumen en lugar de las tres columnas
+        const colsElZ = showcaseElZ.querySelector('.zampo-columns');
+        if(colsElZ){
+          colsElZ.innerHTML = '<div class="zampo-col"><p data-i18n="project.zampo.summary">ZAMPO surge como respuesta a la evolución de los hábitos de consumo digital y a la necesidad de transformar las aplicaciones gastronómicas tradicionales en experiencias más visuales, dinámicas y sociales. A partir de una investigación sobre los usuarios y la competencia, la propuesta integra descubrimiento gastronómico, gamificación y comunidad a través de retos, ruletas, filtros y recomendaciones, haciendo que descubrir dónde comer sea una experiencia más dinámica.</p></div>';
+          colsElZ.style.gridTemplateColumns = '1fr';
+          colsElZ.style.maxWidth = '880px';
+          // Branding 1: vídeo 'Case study' debajo del texto (autoplay, muted)
+          var caseElZ = showcaseElZ.querySelector('.zampo-case-video');
+          if(caseElZ){
+            caseElZ.innerHTML = '<video src="https://ik.imagekit.io/5dtde8xj3/Case%20study.webm" autoplay muted loop playsinline></video>';
+            var caseVidZ = caseElZ.querySelector('video');
+            var pv = caseVidZ.play(); if(pv && pv.catch) pv.catch(function(){});
+            caseVidZ.tabIndex = 0;
+            caseVidZ.addEventListener('click', function(){ openImageModal(caseVidZ); });
+            caseVidZ.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(caseVidZ); }
+            });
+          }
+        }
+        // Branding 1: sustituir la captura de proceso por un grid de 2 columnas
+        const secondaryElZ = showcaseElZ.querySelector('.zampo-secondary-images');
+        if(secondaryElZ){
+          const gridImages = [
+            { src: 'https://ik.imagekit.io/7zyxg26dj/Frame%201%20(3).png?updatedAt=1792584318948', wide: true },
+            { src: 'https://ik.imagekit.io/7zyxg26dj/IMG_4812.PNG?updatedAt=1792584322870', wide: false },
+            { src: 'https://ik.imagekit.io/7zyxg26dj/A4%20-%2010%20(1).png?updatedAt=1792595620247', wide: false },
+            { src: 'https://ik.imagekit.io/7zyxg26dj/PASAPORTE%20RECOMPENSA%20(1).png', wide: false },
+            { video: 'https://ik.imagekit.io/5dtde8xj3/Spot%20publicitario.webm', wide: false },
+            { src: 'https://ik.imagekit.io/7zyxg26dj/IMG_4782%202.PNG', wide: true }
+          ];
+          secondaryElZ.classList.add('zampo-image-grid');
+          secondaryElZ.innerHTML = gridImages.map(function(item, i){
+            if(item.video){
+              return '<div class="zampo-image-wrap zampo-video-cell" title="Clic para ampliar"><video src="' + item.video + '" autoplay muted loop playsinline></video></div>';
+            }
+            return '<div class="zampo-image-wrap' + (item.wide ? ' zampo-grid-wide' : '') + '" title="Clic para ampliar"><img src="' + item.src + '" alt="ZAMPO Detail ' + (i + 1) + '" loading="lazy" /></div>';
+          }).join('');
+          // Masonry: repartir cada celda a lo largo de las filas de 10px según su altura real
+          var layoutGridZ = function(){
+            var wrap = secondaryElZ.querySelector('.zampo-image-wrap');
+            if(!wrap) return;
+            var styles = getComputedStyle(secondaryElZ);
+            var rowH = parseFloat(styles.gridAutoRows) || 10;
+            var gap = parseFloat(styles.rowGap) || 0;
+            var cols = window.getComputedStyle(secondaryElZ).gridTemplateColumns.split(' ').length;
+            secondaryElZ.querySelectorAll('.zampo-image-wrap').forEach(function(cell, i){
+              cell.style.gridRowEnd = 'auto';
+              var colSpan = cell.classList.contains('zampo-grid-wide') ? 2 : 1;
+              // Ancho real de la celda: (ancho total - gaps) repartido entre columnas
+              var contW = secondaryElZ.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+              var colGap = parseFloat(styles.columnGap) || 0;
+              var cellW = (contW - colGap * (cols - 1)) / cols * colSpan + colGap * (colSpan - 1);
+              var img = cell.querySelector('img, video');
+              if(!img || !(img.naturalWidth || img.videoWidth)) return;
+              var nw = img.naturalWidth || img.videoWidth;
+              var nh = img.naturalHeight || img.videoHeight;
+              var h = cellW * nh / nw;
+              var span = Math.max(1, Math.ceil((h + gap) / (rowH + gap)));
+              cell.style.gridRowEnd = 'span ' + span;
+            });
+          };
+          var imgsZ = secondaryElZ.querySelectorAll('img, video');
+          if(imgsZ.length){
+            var loadedZ = 0;
+            imgsZ.forEach(function(img){
+              if(img.tagName.toLowerCase() === 'video'){
+                img.addEventListener('loadeddata', function(){ layoutGridZ(); }, { once: true });
+                if(img.readyState >= 2) loadedZ++;
+              } else if(img.complete){ loadedZ++; }
+              else { img.addEventListener('load', function(){ loadedZ++; if(loadedZ === imgsZ.length) layoutGridZ(); }); }
+            });
+            if(loadedZ === imgsZ.length) layoutGridZ();
+            window.addEventListener('resize', layoutGridZ);
+          }
+          // Vídeo del grid: abrir en modal al hacer clic (con sonido y barra de tiempo)
+          secondaryElZ.querySelectorAll('video').forEach(function(vid){
+            vid.tabIndex = 0;
+            vid.addEventListener('click', function(){ openImageModal(vid); });
+            vid.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(vid); }
+            });
+          });
+          secondaryElZ.querySelectorAll('img').forEach(function(img){
+            img.tabIndex = 0;
+            img.addEventListener('click', function(){ openImageModal(img); });
+            img.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(img); }
+            });
+          });
         }
 
         const previewsElZ = document.getElementById('previews');
@@ -1947,7 +2168,7 @@
     // Create placeholder slots for most projects. For ux-ui, branding and videos-animations we avoid creating
     // empty placeholder slots up-front so the grid only shows actual media.
     (function createSlots(){
-      if(project.startsWith('ux-ui') || project.startsWith('branding') || project === 'videos-animations') return; // create slots on-demand for ux-ui and videos-animations
+      if(project.startsWith('ux-ui') || project.startsWith('branding') || project === 'videos-animations' || project === 'illustrations') return; // create slots on-demand (illustrations: view-only, no empty boxes)
       const slotCount = MAX_SLOTS;
       for(let i=0;i<slotCount;i++){
         const slot = document.createElement('div');
@@ -2029,6 +2250,11 @@
         mediaEl.setAttribute('muted', ''); // Ensure muted attribute is set
         mediaEl.setAttribute('autoplay', ''); // Ensure autoplay attribute is set
         mediaEl.preload = 'auto'; // Load video eagerly for faster preview display
+        // Videos & Animations: mostrar la barra de tiempo (controles nativos) en todas las previsualizaciones
+        if(project === 'videos-animations'){
+          mediaEl.controls = true;
+          mediaEl.setAttribute('controls', '');
+        }
         mediaEl.style.width = '100%';
         mediaEl.style.height = 'auto';
         mediaEl.style.display = 'block';
@@ -2293,6 +2519,8 @@
       clone.loop = true;
       clone.playsInline = true;
       clone.autoplay = true;
+      // native controls: sonido + barra de tiempo para reiniciar
+      clone.controls = true;
       // try to play (muted autoplay should succeed); swallow promise rejection
       const p = clone.play(); if(p && p.catch) p.catch(() => {});
 
