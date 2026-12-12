@@ -433,6 +433,30 @@
         margin-bottom: 3rem;
       }
     }
+    /* Branding 1: imagen a pantalla completa entre el grid y la conclusión */
+    .zampo-full-img {
+      width: 100%;
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 1.75rem;
+      box-sizing: border-box;
+    }
+    .zampo-full-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+    }
+    /* Branding 1: texto centrado debajo de la imagen a pantalla completa */
+    .zampo-full-text {
+      max-width: 760px;
+      margin: 3.5rem auto 0 auto;
+      text-align: center;
+      padding: 0 1rem;
+    }
+    .zampo-full-text p {
+      margin: 0;
+    }
     /* Branding 1: menos espacio entre el grid y la conclusión (con su imagen lateral) */
     .editor.project-branding-1 .zampo-conclusion-wrap {
       margin-top: 2.5rem;
@@ -450,6 +474,25 @@
     /* Branding 1: párrafo resumen centrado */
     .editor.project-branding-1 .zampo-col p {
       text-align: center;
+    }
+    /* Branding 1: mismo tamaño y tipografía para TODOS los textos (intro, columnas y conclusión) */
+    .editor.project-branding-1 .project-intro p,
+    .editor.project-branding-1 .zampo-col p,
+    .editor.project-branding-1 .zampo-conclusion-text p,
+    .editor.project-branding-1 .zampo-full-text p {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #333;
+      font-weight: 400;
+    }
+    @media (max-width: 768px) {
+      .editor.project-branding-1 .project-intro p,
+      .editor.project-branding-1 .zampo-col p,
+      .editor.project-branding-1 .zampo-conclusion-text p,
+      .editor.project-branding-1 .zampo-full-text p {
+        font-size: 0.98rem;
+      }
     }
     /* Branding 1: vídeo dentro del grid y vídeo 'Case study' debajo del texto */
     .zampo-image-grid video,
@@ -715,6 +758,10 @@
       .dicrea-masonry .masonry-slot img[src*="IMG_4534"] {
         width: 82%;
         margin: 0 auto;
+      }
+      /* IMG_4534 (vertical) más pequeña aún: cabe en una columna del grid */
+      .dicrea-masonry .masonry-slot img[src*="IMG_4534"] {
+        width: 45%;
       }
       .dicrea-voice { margin: 3rem auto 2.5rem auto; }
     }
@@ -1114,6 +1161,44 @@
       object-fit: contain;
       background: transparent;
     }
+    /* KineKick: par de mockups lado a lado, debajo de Group 10 y antes de la voz de marca */
+    .kinekick-mockup-pair {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      justify-content: center;
+      max-width: 1050px;
+      margin: 1.5rem auto 0 auto;
+    }
+    .kinekick-mockup-cell {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .kinekick-mockup-cell img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      background: transparent;
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      .kinekick-mockup-pair { flex-direction: column; gap: 1rem; }
+    }
+    /* KineKick: balanceo suave de IMG_4918 (rotación -8° a +8° alrededor de su centro) */
+    @keyframes kinekick-rock {
+      0%   { transform: rotate(-8deg); }
+      50%  { transform: rotate(8deg); }
+      100% { transform: rotate(-8deg); }
+    }
+    .kinekick-image-wrap img[src*="IMG_4918"] {
+      animation: kinekick-rock 1.5s ease-in-out infinite;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kinekick-image-wrap img[src*="IMG_4918"] { animation: none; }
+    }
     .kinekick-voice {
       max-width: 880px;
       margin: 4.5rem auto 3rem auto;
@@ -1306,6 +1391,13 @@
     </div>
     <!-- Branding 1: vídeo Case study debajo del texto resumen -->
     <div class="zampo-case-video" id="zampo-case-video"></div>
+    <!-- Branding 1: imagen a pantalla completa (con márgenes laterales) entre el grid y la conclusión -->
+    <div class="zampo-full-img" id="zampo-full-img" style="display:none">
+      <img src="https://ik.imagekit.io/7zyxg26dj/Group%20320.png" alt="ZAMPO UI Screens" title="Clic para ampliar" />
+      <div class="zampo-full-text">
+        <p data-i18n="project.zampo.full.text">The project involved developing a distinctive visual language, designing the app's interface and navigation system, and creating an interactive prototype in Figma. Special attention was given to gamification and social features, combining intuitive interactions with a playful visual approach.</p>
+      </div>
+    </div>
     <div class="zampo-secondary-images" id="zampo-secondary">
       <div class="zampo-image-wrap" title="Clic para ampliar">
         <img src="https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-10-27%20a%20las%2020.27.54.png" alt="ZAMPO Process" class="zampo-featured-img" />
@@ -1383,6 +1475,10 @@
     <div class="kinekick-visual" id="kinekick-visual">
       <div class="kinekick-visual-img-wrap" title="Clic para ampliar">
         <img src="https://ik.imagekit.io/5dtde8xj3/Group%2010.png" alt="KineKick Visual identity" loading="lazy" />
+      </div>
+      <div class="kinekick-mockup-pair" title="Clic para ampliar">
+        <div class="kinekick-mockup-cell"><img src="https://ik.imagekit.io/7zyxg26dj/mockup%20ceere.png" alt="KineKick Mockup 1" loading="lazy" /></div>
+        <div class="kinekick-mockup-cell"><img src="https://ik.imagekit.io/7zyxg26dj/99fb4dfe-b138-41fc-a2e2-c2b9d23f2d0b.png" alt="KineKick Mockup 2" loading="lazy" /></div>
       </div>
       <div class="kinekick-voice">
         <p data-i18n="project.kinekick.voice">It is a bold and humorous brand, aimed at a young, active audience through playful communication and eye-catching designs that stand out on the shelves.</p>
@@ -1634,6 +1730,7 @@
             { src: 'https://ik.imagekit.io/7zyxg26dj/PASAPORTE%20RECOMPENSA%20(1).png', wide: false },
             { video: 'https://ik.imagekit.io/5dtde8xj3/Spot%20publicitario.webm', wide: false },
             { src: 'https://ik.imagekit.io/7zyxg26dj/IMG_4782%202.PNG', wide: true }
+            // 'Group 320.png' se movió a su propio bloque a pantalla completa (#zampo-full-img)
           ];
           secondaryElZ.classList.add('zampo-image-grid');
           secondaryElZ.innerHTML = gridImages.map(function(item, i){
@@ -1678,6 +1775,17 @@
             });
             if(loadedZ === imgsZ.length) layoutGridZ();
             window.addEventListener('resize', layoutGridZ);
+          }
+          // Branding 1: mostrar la imagen a pantalla completa bajo el grid
+          const fullImgElZ = document.getElementById('zampo-full-img');
+          if(fullImgElZ){
+            fullImgElZ.style.display = 'block';
+            const fullImg = fullImgElZ.querySelector('img');
+            fullImg.tabIndex = 0;
+            fullImg.addEventListener('click', function(){ openImageModal(fullImg); });
+            fullImg.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(fullImg); }
+            });
           }
           // Vídeo del grid: abrir en modal al hacer clic (con sonido y barra de tiempo)
           secondaryElZ.querySelectorAll('video').forEach(function(vid){
@@ -1985,8 +2093,8 @@
             'https://ik.imagekit.io/5dtde8xj3/Mockup%202.png'      // portrait 1312x1582
           ],
           [ // Columna 3 (derecha)
-            'https://ik.imagekit.io/5dtde8xj3/IMG_4541%203.png',   // landscape 2082x1304
-            'https://ik.imagekit.io/5dtde8xj3/IMG_4534%201.png'    // portrait 1172x1454
+            'https://ik.imagekit.io/5dtde8xj3/IMG_4534%201.png',    // portrait 1172x1454 (columna derecha en móvil)
+            'https://ik.imagekit.io/5dtde8xj3/IMG_4541%203.png'    // landscape 2082x1304
           ]
         ];
         if(project === 'branding-2'){
@@ -2003,6 +2111,17 @@
               iphoneSlot.style.width = '55%';
               iphoneSlot.style.margin = '0 auto';
               iphoneSlot.closest('.masonry-slot').style.background = 'transparent';
+            }
+            // IMG_4534 (vertical): en móvil ocupa la mitad (mismo ancho visual que las demás fotos)
+            var dicreaImg4534 = dicreaMasonryEl.querySelector('.masonry-slot img[src*="IMG_4534"]');
+            if(dicreaImg4534){
+              var apply4534 = function(){
+                dicreaImg4534.style.width = (window.innerWidth <= 480) ? '50%' : '82%';
+                dicreaImg4534.style.margin = '0 auto';
+                dicreaImg4534.style.display = 'block';
+              };
+              apply4534();
+              window.addEventListener('resize', apply4534);
             }
             dicreaMasonryEl.style.display = 'flex';
             // click-to-enlarge for masonry images
@@ -2639,7 +2758,7 @@
 
   // Enable click-to-enlarge modal for KineKick split & visual identity images
   // (excepto Group 10.png, que debe permanecer sin ampliación)
-  document.querySelectorAll('.kinekick-image-wrap img, .kinekick-visual-img-wrap img').forEach((kImg) => {
+  document.querySelectorAll('.kinekick-image-wrap img, .kinekick-visual-img-wrap img, .kinekick-mockup-cell img').forEach((kImg) => {
     if(kImg.src.includes('Group%2010.png') || kImg.src.includes('Group 10.png')) return;
     kImg.tabIndex = 0;
     kImg.addEventListener('click', () => openImageModal(kImg));
