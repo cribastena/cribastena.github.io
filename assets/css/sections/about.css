@@ -76,8 +76,36 @@
   min-width: 0;
 }
 @media (max-width: 768px) {
+  /* Móvil: título "about me" en una sola fila, a todo lo ancho (con márgenes), centrado */
+  .about .section-title {
+    font-size: clamp(4.9rem, 18.5vw, 10.4rem);
+    white-space: nowrap;
+    max-width: none;
+    word-spacing: normal;
+    line-height: 1;
+    text-align: center;
+    display: block;
+    width: 100%;
+  }
+  /* Móvil: foto centrada debajo del título, antes del texto */
+  .about-photo {
+    display: block;
+    order: -1;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 1.25rem auto 1.75rem auto;
+    width: 72%;
+    max-width: 320px;
+    height: auto;
+  }
   .about-text {
+    grid-row: 2;
     max-width: 100%;
+  }
+  .about-grid { row-gap: 0; }
+  /* Móvil: más margen superior entre el texto y las skills (2 filas x 4 columnas) */
+  .skills-carousel {
+    margin-top: 4.5rem;
   }
 }
 
@@ -176,6 +204,7 @@
     justify-items: center;
     align-items: center;
     gap: 1.5rem 0.5rem;
+    margin-top: 4.5rem; /* más margen superior respecto al texto */
     width: 100%;
     max-width: 100%;
   }
