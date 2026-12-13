@@ -68,9 +68,10 @@
     line-height: 1;
     text-align: center;
     display: block;
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
+    position: relative;
+    left: 50%;
+    width: 100vw;
+    translate: -50% 0;
     padding-left: 0;
     padding-right: 0;
     margin-top: -1.5rem; /* sube ligeramente hacia el margen superior */
