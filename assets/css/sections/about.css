@@ -59,10 +59,10 @@
     display: block;
     justify-self: end;
     align-self: start;
-    margin-right: 3rem;   /* un poco más a la izquierda del borde */
-    margin-top: -5rem;    /* más arriba, solapando el hueco del título */
+    margin-right: 1.8rem;   /* un poco más a la izquierda del borde */
+    margin-top: -6rem;      /* más arriba, solapando el hueco del título */
     width: 100%;
-    max-width: 380px;
+    max-width: 456px;       /* ampliado un 20% (antes 380px) */
     height: auto;
   }
   .skills-carousel { grid-area: skills; margin-top: 0.5rem; margin-bottom: 0; }

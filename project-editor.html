@@ -450,7 +450,7 @@
     /* Branding 1: texto centrado debajo de la imagen a pantalla completa */
     .zampo-full-text {
       max-width: 760px;
-      margin: 3.5rem auto 0 auto;
+      margin: 5rem auto 5rem auto;
       text-align: center;
       padding: 0 1rem;
     }
@@ -768,6 +768,58 @@
     .zampo-secondary-images {
       width: 100%;
       margin: 0 auto;
+    }
+    /* UX/UI 1: captura a pantalla completa, fuera del grid y centrada */
+    .zampo-screenshot-full {
+      width: 100%;
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 1.75rem;
+      box-sizing: border-box;
+    }
+    .zampo-screenshot-full img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+    /* UX/UI 3: imagen final a pantalla completa, después de la conclusión (sin márgenes laterales ni inferior) */
+    .desafio-final-img {
+      width: 100%;
+      margin: 3.5rem 0 0 0;
+    }
+    .desafio-final-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+    }
+    /* UX/UI 2: par de imágenes al final, una al lado de la otra */
+    .monel-final-pair {
+      display: flex;
+      gap: 1.25rem;
+      align-items: stretch;
+      justify-content: center;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0 1.75rem 4.5rem 1.75rem;
+      box-sizing: border-box;
+    }
+    .monel-final-cell {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .monel-final-cell img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      background: transparent;
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      .monel-final-pair { flex-direction: column; gap: 1rem; }
     }
     .zampo-secondary-images .zampo-image-wrap {
       margin: 0 auto 4.5rem auto;
@@ -1497,6 +1549,22 @@
     </div>
   </div>
 
+    <!-- UX/UI 1: captura a pantalla completa entre el grid y la conclusión -->
+    <div class="zampo-screenshot-full" id="zampo-screenshot-full" style="display:none">
+      <img src="https://ik.imagekit.io/7zyxg26dj/Captura%20de%20pantalla%202026-10-27%20a%20las%2020.27.54.png" alt="ZAMPO Screenshot" title="Clic para ampliar" />
+    </div>
+
+    <!-- UX/UI 3: imagen final a pantalla completa (sin márgenes laterales ni inferior) -->
+    <div class="desafio-final-img" id="desafio-final-img" style="display:none">
+      <img src="https://ik.imagekit.io/7zyxg26dj/ff4c340b-d693-4d87-8a8f-3ec124e906db.png" alt="Desafío Gourmet" title="Clic para ampliar" />
+    </div>
+
+    <!-- UX/UI 2: par de imágenes al final del todo, debajo del último texto -->
+    <div class="monel-final-pair" id="monel-final-pair" style="display:none">
+      <div class="monel-final-cell"><img src="https://ik.imagekit.io/7zyxg26dj/d723343d-3bff-4aac-8821-7816c8589731.png" alt="Monel 1" loading="lazy" /></div>
+      <div class="monel-final-cell"><img src="https://ik.imagekit.io/7zyxg26dj/c96d3600-9e3e-4ea6-96f0-323744364b3d.png" alt="Monel 2" loading="lazy" /></div>
+    </div>
+
     <div class="upload-area" id="uploadArea">
       <p>Drag & drop images here or <label for="fileInput" style="color:blue; text-decoration:underline; cursor:pointer">choose files</label></p>
       <input id="fileInput" type="file" accept="image/*" multiple style="display:none" />
@@ -1531,8 +1599,171 @@
       window.location.replace('branding.html');
     }
 
+    // ZAMPO compartido: branding-1 y ux-ui-1 muestran exactamente lo mismo.
+    // showExtraScreenshot=true (ux-ui-1) añade la captura extra al final del grid,
+    // después de IMG_4782 y antes de la conclusión.
+    window.__renderZampoContent = function(showExtraScreenshot){
+        const titleEl = document.getElementById('project-title');
+        titleEl.classList.add('has-logo-title');
+        titleEl.innerHTML = '<img src="https://ik.imagekit.io/7zyxg26dj/Vector%20(5).png" alt="ZAMPO" class="project-title-logo" />';
+        document.title = 'ZAMPO - Candela Ribas';
+
+        const introElZ = document.getElementById('project-intro');
+        if(introElZ){
+          introElZ.style.display = 'block';
+          introElZ.innerHTML = '<p data-i18n="project.zampo.intro">Este proyecto desarrolla el diseño conceptual y estratégico de ZAMPO, una aplicación móvil gastronómica dirigida a foodies jóvenes y urbanos, cuyo objetivo es transformar la forma en que las personas descubren y viven la gastronomía en el entorno digital.</p>';
+        }
+
+        const showcaseElZ = document.getElementById('zampo-showcase');
+        if(showcaseElZ){
+          showcaseElZ.style.display = 'block';
+          // Same hero image as ux-ui-1
+          const heroImgZ = showcaseElZ.querySelector('.zampo-hero-image .zampo-featured-img');
+          if(heroImgZ){
+            heroImgZ.src = 'https://ik.imagekit.io/7zyxg26dj/Group%20327.png?updatedAt=1792584316010';
+            heroImgZ.alt = 'ZAMPO Overview';
+          }
+          // Same secondary images as ux-ui-1 (defaults — no override needed)
+          // OJO: NO remover data-i18n — la conclusión debe traducirse con el idioma
+          const mediaElZ = showcaseElZ.querySelector('.zampo-conclusion-media');
+          if(mediaElZ){ mediaElZ.style.display = ''; }
+        }
+
+        // Branding 1: un solo párrafo resumen en lugar de las tres columnas
+        const colsElZ = showcaseElZ.querySelector('.zampo-columns');
+        if(colsElZ){
+          colsElZ.innerHTML = '<div class="zampo-col"><p data-i18n="project.zampo.summary">ZAMPO surge como respuesta a la evolución de los hábitos de consumo digital y a la necesidad de transformar las aplicaciones gastronómicas tradicionales en experiencias más visuales, dinámicas y sociales. A partir de una investigación sobre los usuarios y la competencia, la propuesta integra descubrimiento gastronómico, gamificación y comunidad a través de retos, ruletas, filtros y recomendaciones, haciendo que descubrir dónde comer sea una experiencia más dinámica.</p></div>';
+          colsElZ.style.gridTemplateColumns = '1fr';
+          colsElZ.style.maxWidth = '880px';
+          // Branding 1: vídeo 'Case study' debajo del texto (autoplay, muted)
+          var caseElZ = showcaseElZ.querySelector('.zampo-case-video');
+          if(caseElZ){
+            caseElZ.innerHTML = '<video src="https://ik.imagekit.io/5dtde8xj3/Case%20study.webm" autoplay muted loop playsinline></video>';
+            var caseVidZ = caseElZ.querySelector('video');
+            var pv = caseVidZ.play(); if(pv && pv.catch) pv.catch(function(){});
+            caseVidZ.tabIndex = 0;
+            caseVidZ.addEventListener('click', function(){ openImageModal(caseVidZ); });
+            caseVidZ.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(caseVidZ); }
+            });
+          }
+        }
+        // Branding 1: sustituir la captura de proceso por un grid de 2 columnas
+        const secondaryElZ = showcaseElZ.querySelector('.zampo-secondary-images');
+        if(secondaryElZ){
+          const gridImages = [
+            { src: 'https://ik.imagekit.io/7zyxg26dj/Frame%201%20(3).png?updatedAt=1792584318948', wide: true },
+            { src: 'https://ik.imagekit.io/7zyxg26dj/IMG_4812.PNG?updatedAt=1792584322870', wide: false },
+            { src: 'https://ik.imagekit.io/7zyxg26dj/A4%20-%2010%20(1).png?updatedAt=1792595620247', wide: false },
+            { src: 'https://ik.imagekit.io/7zyxg26dj/PASAPORTE%20RECOMPENSA%20(1).png', wide: false },
+            { video: 'https://ik.imagekit.io/5dtde8xj3/Spot%20publicitario.webm', wide: false },
+            { src: 'https://ik.imagekit.io/7zyxg26dj/IMG_4782%202.PNG', wide: true }
+            // 'Group 320.png' se movió a su propio bloque a pantalla completa (#zampo-full-img)
+          ];
+          if(showExtraScreenshot){
+            // ux-ui-1: la captura NO va dentro del grid; se muestra a pantalla completa más abajo
+          }
+          secondaryElZ.classList.add('zampo-image-grid');
+          secondaryElZ.innerHTML = gridImages.map(function(item, i){
+            if(item.video){
+              return '<div class="zampo-image-wrap zampo-video-cell" title="Clic para ampliar"><video src="' + item.video + '" autoplay muted loop playsinline></video></div>';
+            }
+            return '<div class="zampo-image-wrap' + (item.wide ? ' zampo-grid-wide' : '') + '" title="Clic para ampliar"><img src="' + item.src + '" alt="ZAMPO Detail ' + (i + 1) + '" loading="lazy" /></div>';
+          }).join('');
+          // Masonry: repartir cada celda a lo largo de las filas de 10px según su altura real
+          var layoutGridZ = function(){
+            var wrap = secondaryElZ.querySelector('.zampo-image-wrap');
+            if(!wrap) return;
+            var styles = getComputedStyle(secondaryElZ);
+            var rowH = parseFloat(styles.gridAutoRows) || 10;
+            var gap = parseFloat(styles.rowGap) || 0;
+            var cols = window.getComputedStyle(secondaryElZ).gridTemplateColumns.split(' ').length;
+            secondaryElZ.querySelectorAll('.zampo-image-wrap').forEach(function(cell, i){
+              cell.style.gridRowEnd = 'auto';
+              var colSpan = cell.classList.contains('zampo-grid-wide') ? 2 : 1;
+              // Ancho real de la celda: (ancho total - gaps) repartido entre columnas
+              var contW = secondaryElZ.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+              var colGap = parseFloat(styles.columnGap) || 0;
+              var cellW = (contW - colGap * (cols - 1)) / cols * colSpan + colGap * (colSpan - 1);
+              var img = cell.querySelector('img, video');
+              if(!img || !(img.naturalWidth || img.videoWidth)) return;
+              var nw = img.naturalWidth || img.videoWidth;
+              var nh = img.naturalHeight || img.videoHeight;
+              var h = cellW * nh / nw;
+              var span = Math.max(1, Math.ceil((h + gap) / (rowH + gap)));
+              cell.style.gridRowEnd = 'span ' + span;
+            });
+          };
+          var imgsZ = secondaryElZ.querySelectorAll('img, video');
+          if(imgsZ.length){
+            var loadedZ = 0;
+            imgsZ.forEach(function(img){
+              if(img.tagName.toLowerCase() === 'video'){
+                img.addEventListener('loadeddata', function(){ layoutGridZ(); }, { once: true });
+                if(img.readyState >= 2) loadedZ++;
+              } else if(img.complete){ loadedZ++; }
+              else { img.addEventListener('load', function(){ loadedZ++; if(loadedZ === imgsZ.length) layoutGridZ(); }); }
+            });
+            if(loadedZ === imgsZ.length) layoutGridZ();
+            window.addEventListener('resize', layoutGridZ);
+          }
+          // Branding 1: mostrar la imagen a pantalla completa bajo el grid
+          const fullImgElZ = document.getElementById('zampo-full-img');
+          if(fullImgElZ){
+            fullImgElZ.style.display = 'block';
+            const fullImg = fullImgElZ.querySelector('img');
+            fullImg.tabIndex = 0;
+            fullImg.addEventListener('click', function(){ openImageModal(fullImg); });
+            fullImg.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(fullImg); }
+            });
+          }
+          // UX/UI 1: captura a pantalla completa entre el grid y la conclusión
+          if(showExtraScreenshot){
+            const shotElZ = document.getElementById('zampo-screenshot-full');
+            if(shotElZ){
+              shotElZ.style.display = 'block';
+              // Colocarla justo antes de la conclusión
+              const concWrapZ = document.getElementById('zampo-conclusion');
+              if(concWrapZ && concWrapZ.parentNode){
+                concWrapZ.parentNode.insertBefore(shotElZ, concWrapZ);
+              }
+              const shotImgZ = shotElZ.querySelector('img');
+              shotImgZ.tabIndex = 0;
+              shotImgZ.addEventListener('click', function(){ openImageModal(shotImgZ); });
+              shotImgZ.addEventListener('keydown', function(e){
+                if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(shotImgZ); }
+              });
+            }
+          }
+          // Vídeo del grid: abrir en modal al hacer clic (con sonido y barra de tiempo)
+          secondaryElZ.querySelectorAll('video').forEach(function(vid){
+            vid.tabIndex = 0;
+            vid.addEventListener('click', function(){ openImageModal(vid); });
+            vid.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(vid); }
+            });
+          });
+          secondaryElZ.querySelectorAll('img').forEach(function(img){
+            img.tabIndex = 0;
+            img.addEventListener('click', function(){ openImageModal(img); });
+            img.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(img); }
+            });
+          });
+        }
+
+        const previewsElZ = document.getElementById('previews');
+        if(previewsElZ){ previewsElZ.style.display = 'none'; }
+
+        if (typeof setLanguage === 'function' && typeof getCurrentLanguage === 'function') {
+          setLanguage(getCurrentLanguage());
+        }
+    };
     // Set page title (custom formatted for sub-projects)
-    if(project.startsWith('ux-ui-')){
+    if(project === 'ux-ui-1' && typeof window.__renderZampoContent === 'function'){
+      window.__renderZampoContent(true);
+    } else if(project.startsWith('ux-ui-')){
       const titleEl = document.getElementById('project-title');
       titleEl.classList.add('has-logo-title');
       const logoMap = {
@@ -1615,6 +1846,16 @@
       };
       const mediaInfo = projectMediaMap[project];
       if(showcaseEl && mediaInfo){
+        // ux-ui-2: reducir Shot (9).png un 25%
+        if(project === 'ux-ui-2'){
+          showcaseEl.querySelectorAll('.zampo-secondary-images img').forEach(function(sImg){
+            if(sImg.src.indexOf('Shot%20%289%29') !== -1 || sImg.src.indexOf('Shot (9)') !== -1){
+              sImg.style.width = '75%';
+              sImg.style.margin = '0 auto';
+              sImg.style.display = 'block';
+            }
+          });
+        }
         const secondaryImgs = showcaseEl.querySelectorAll('.zampo-secondary-images img');
         if(mediaInfo.secondary){
           secondaryImgs.forEach((img, i) => {
@@ -1659,6 +1900,69 @@
       if(previewsEl){
         previewsEl.style.display = 'none';
       }
+      // UX/UI 2: par de imágenes al final del todo, debajo del último texto
+      if(project === 'ux-ui-2'){
+        const monelPairEl = document.getElementById('monel-final-pair');
+        if(monelPairEl){
+          monelPairEl.style.display = 'flex';
+          // Colocarla al final del showcase (después de la conclusión)
+          const concWrapM = document.getElementById('zampo-conclusion');
+          if(concWrapM && concWrapM.parentNode){
+            concWrapM.parentNode.insertBefore(monelPairEl, concWrapM.nextSibling);
+          }
+          monelPairEl.querySelectorAll('img').forEach(function(mImg){
+            mImg.tabIndex = 0;
+            mImg.addEventListener('click', function(){ openImageModal(mImg); });
+            mImg.addEventListener('keydown', function(e){
+              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(mImg); }
+            });
+          });
+          // Igualar el ALTO de ambas imágenes: la vertical limita el alto común y
+          // la horizontal se escala a ese alto (ancho proporcional, centrada)
+          var monelImgs = monelPairEl.querySelectorAll('img');
+          var equalizeMonel = function(){
+            if(window.innerWidth <= 640){
+              monelImgs.forEach(function(im){ im.style.height = 'auto'; im.style.width = '100%'; });
+              return;
+            }
+            monelImgs.forEach(function(im){ im.style.height = 'auto'; im.style.width = '100%'; });
+            var maxH = 0;
+            monelImgs.forEach(function(im){ if(im.naturalWidth){ var w = im.clientWidth; if(w) maxH = Math.max(maxH, w * im.naturalHeight / im.naturalWidth); } });
+            if(maxH > 0){
+              monelImgs.forEach(function(im){
+                im.style.height = maxH + 'px';
+                im.style.width = 'auto';
+                im.style.maxWidth = '100%';
+                im.style.objectFit = 'contain';
+                im.style.margin = '0 auto';
+              });
+            }
+          };
+          monelImgs.forEach(function(im){
+            if(im.complete && im.naturalWidth){ equalizeMonel(); }
+            else { im.addEventListener('load', equalizeMonel, { once: true }); }
+          });
+          window.addEventListener('resize', equalizeMonel);
+        }
+      }
+      // UX/UI 3: mostrar la imagen final a pantalla completa después de la conclusión
+      if(project === 'ux-ui-3'){
+        const finalImgEl = document.getElementById('desafio-final-img');
+        if(finalImgEl){
+          finalImgEl.style.display = 'block';
+          // Moverla justo después de la conclusión dentro del showcase
+          const conclusionWrap = document.getElementById('zampo-conclusion');
+          if(conclusionWrap && conclusionWrap.parentNode){
+            conclusionWrap.parentNode.insertBefore(finalImgEl, conclusionWrap.nextSibling);
+          }
+          const fImg = finalImgEl.querySelector('img');
+          fImg.tabIndex = 0;
+          fImg.addEventListener('click', function(){ openImageModal(fImg); });
+          fImg.addEventListener('keydown', function(e){
+            if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(fImg); }
+          });
+        }
+      }
 
       if (typeof setLanguage === 'function' && typeof getCurrentLanguage === 'function') {
         setLanguage(getCurrentLanguage());
@@ -1676,140 +1980,8 @@
       // branding-1 mirrors the ZAMPO (ux-ui-1) sub-project completely:
       // same logo title, same intro, same hero/secondary images, same texts.
       if(project === 'branding-1'){
-        titleEl.classList.add('has-logo-title');
-        titleEl.innerHTML = '<img src="https://ik.imagekit.io/7zyxg26dj/Vector%20(5).png" alt="ZAMPO" class="project-title-logo" />';
-        document.title = 'ZAMPO - Candela Ribas';
-
-        const introElZ = document.getElementById('project-intro');
-        if(introElZ){
-          introElZ.style.display = 'block';
-          introElZ.innerHTML = '<p data-i18n="project.zampo.intro">Este proyecto desarrolla el diseño conceptual y estratégico de ZAMPO, una aplicación móvil gastronómica dirigida a foodies jóvenes y urbanos, cuyo objetivo es transformar la forma en que las personas descubren y viven la gastronomía en el entorno digital.</p>';
-        }
-
-        const showcaseElZ = document.getElementById('zampo-showcase');
-        if(showcaseElZ){
-          showcaseElZ.style.display = 'block';
-          // Same hero image as ux-ui-1
-          const heroImgZ = showcaseElZ.querySelector('.zampo-hero-image .zampo-featured-img');
-          if(heroImgZ){
-            heroImgZ.src = 'https://ik.imagekit.io/7zyxg26dj/Group%20327.png?updatedAt=1792584316010';
-            heroImgZ.alt = 'ZAMPO Overview';
-          }
-          // Same secondary images as ux-ui-1 (defaults — no override needed)
-          // OJO: NO remover data-i18n — la conclusión debe traducirse con el idioma
-          const mediaElZ = showcaseElZ.querySelector('.zampo-conclusion-media');
-          if(mediaElZ){ mediaElZ.style.display = ''; }
-        }
-
-        // Branding 1: un solo párrafo resumen en lugar de las tres columnas
-        const colsElZ = showcaseElZ.querySelector('.zampo-columns');
-        if(colsElZ){
-          colsElZ.innerHTML = '<div class="zampo-col"><p data-i18n="project.zampo.summary">ZAMPO surge como respuesta a la evolución de los hábitos de consumo digital y a la necesidad de transformar las aplicaciones gastronómicas tradicionales en experiencias más visuales, dinámicas y sociales. A partir de una investigación sobre los usuarios y la competencia, la propuesta integra descubrimiento gastronómico, gamificación y comunidad a través de retos, ruletas, filtros y recomendaciones, haciendo que descubrir dónde comer sea una experiencia más dinámica.</p></div>';
-          colsElZ.style.gridTemplateColumns = '1fr';
-          colsElZ.style.maxWidth = '880px';
-          // Branding 1: vídeo 'Case study' debajo del texto (autoplay, muted)
-          var caseElZ = showcaseElZ.querySelector('.zampo-case-video');
-          if(caseElZ){
-            caseElZ.innerHTML = '<video src="https://ik.imagekit.io/5dtde8xj3/Case%20study.webm" autoplay muted loop playsinline></video>';
-            var caseVidZ = caseElZ.querySelector('video');
-            var pv = caseVidZ.play(); if(pv && pv.catch) pv.catch(function(){});
-            caseVidZ.tabIndex = 0;
-            caseVidZ.addEventListener('click', function(){ openImageModal(caseVidZ); });
-            caseVidZ.addEventListener('keydown', function(e){
-              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(caseVidZ); }
-            });
-          }
-        }
-        // Branding 1: sustituir la captura de proceso por un grid de 2 columnas
-        const secondaryElZ = showcaseElZ.querySelector('.zampo-secondary-images');
-        if(secondaryElZ){
-          const gridImages = [
-            { src: 'https://ik.imagekit.io/7zyxg26dj/Frame%201%20(3).png?updatedAt=1792584318948', wide: true },
-            { src: 'https://ik.imagekit.io/7zyxg26dj/IMG_4812.PNG?updatedAt=1792584322870', wide: false },
-            { src: 'https://ik.imagekit.io/7zyxg26dj/A4%20-%2010%20(1).png?updatedAt=1792595620247', wide: false },
-            { src: 'https://ik.imagekit.io/7zyxg26dj/PASAPORTE%20RECOMPENSA%20(1).png', wide: false },
-            { video: 'https://ik.imagekit.io/5dtde8xj3/Spot%20publicitario.webm', wide: false },
-            { src: 'https://ik.imagekit.io/7zyxg26dj/IMG_4782%202.PNG', wide: true }
-            // 'Group 320.png' se movió a su propio bloque a pantalla completa (#zampo-full-img)
-          ];
-          secondaryElZ.classList.add('zampo-image-grid');
-          secondaryElZ.innerHTML = gridImages.map(function(item, i){
-            if(item.video){
-              return '<div class="zampo-image-wrap zampo-video-cell" title="Clic para ampliar"><video src="' + item.video + '" autoplay muted loop playsinline></video></div>';
-            }
-            return '<div class="zampo-image-wrap' + (item.wide ? ' zampo-grid-wide' : '') + '" title="Clic para ampliar"><img src="' + item.src + '" alt="ZAMPO Detail ' + (i + 1) + '" loading="lazy" /></div>';
-          }).join('');
-          // Masonry: repartir cada celda a lo largo de las filas de 10px según su altura real
-          var layoutGridZ = function(){
-            var wrap = secondaryElZ.querySelector('.zampo-image-wrap');
-            if(!wrap) return;
-            var styles = getComputedStyle(secondaryElZ);
-            var rowH = parseFloat(styles.gridAutoRows) || 10;
-            var gap = parseFloat(styles.rowGap) || 0;
-            var cols = window.getComputedStyle(secondaryElZ).gridTemplateColumns.split(' ').length;
-            secondaryElZ.querySelectorAll('.zampo-image-wrap').forEach(function(cell, i){
-              cell.style.gridRowEnd = 'auto';
-              var colSpan = cell.classList.contains('zampo-grid-wide') ? 2 : 1;
-              // Ancho real de la celda: (ancho total - gaps) repartido entre columnas
-              var contW = secondaryElZ.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
-              var colGap = parseFloat(styles.columnGap) || 0;
-              var cellW = (contW - colGap * (cols - 1)) / cols * colSpan + colGap * (colSpan - 1);
-              var img = cell.querySelector('img, video');
-              if(!img || !(img.naturalWidth || img.videoWidth)) return;
-              var nw = img.naturalWidth || img.videoWidth;
-              var nh = img.naturalHeight || img.videoHeight;
-              var h = cellW * nh / nw;
-              var span = Math.max(1, Math.ceil((h + gap) / (rowH + gap)));
-              cell.style.gridRowEnd = 'span ' + span;
-            });
-          };
-          var imgsZ = secondaryElZ.querySelectorAll('img, video');
-          if(imgsZ.length){
-            var loadedZ = 0;
-            imgsZ.forEach(function(img){
-              if(img.tagName.toLowerCase() === 'video'){
-                img.addEventListener('loadeddata', function(){ layoutGridZ(); }, { once: true });
-                if(img.readyState >= 2) loadedZ++;
-              } else if(img.complete){ loadedZ++; }
-              else { img.addEventListener('load', function(){ loadedZ++; if(loadedZ === imgsZ.length) layoutGridZ(); }); }
-            });
-            if(loadedZ === imgsZ.length) layoutGridZ();
-            window.addEventListener('resize', layoutGridZ);
-          }
-          // Branding 1: mostrar la imagen a pantalla completa bajo el grid
-          const fullImgElZ = document.getElementById('zampo-full-img');
-          if(fullImgElZ){
-            fullImgElZ.style.display = 'block';
-            const fullImg = fullImgElZ.querySelector('img');
-            fullImg.tabIndex = 0;
-            fullImg.addEventListener('click', function(){ openImageModal(fullImg); });
-            fullImg.addEventListener('keydown', function(e){
-              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(fullImg); }
-            });
-          }
-          // Vídeo del grid: abrir en modal al hacer clic (con sonido y barra de tiempo)
-          secondaryElZ.querySelectorAll('video').forEach(function(vid){
-            vid.tabIndex = 0;
-            vid.addEventListener('click', function(){ openImageModal(vid); });
-            vid.addEventListener('keydown', function(e){
-              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(vid); }
-            });
-          });
-          secondaryElZ.querySelectorAll('img').forEach(function(img){
-            img.tabIndex = 0;
-            img.addEventListener('click', function(){ openImageModal(img); });
-            img.addEventListener('keydown', function(e){
-              if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openImageModal(img); }
-            });
-          });
-        }
-
-        const previewsElZ = document.getElementById('previews');
-        if(previewsElZ){ previewsElZ.style.display = 'none'; }
-
-        if (typeof setLanguage === 'function' && typeof getCurrentLanguage === 'function') {
-          setLanguage(getCurrentLanguage());
-        }
+        // Mismo contenido que ux-ui-1 (compartido), sin captura extra
+        window.__renderZampoContent(false);
       } else {
       const brandingTitleMap = {
         'branding-2': { alt: 'Branding 2', title: 'Branding 2 - Candela Ribas', text: 'branding 2' },
