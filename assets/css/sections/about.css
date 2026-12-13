@@ -78,7 +78,8 @@
 @media (max-width: 768px) {
   /* Móvil: título "about me" en una sola fila, a todo lo ancho (con márgenes), centrado */
   .about .section-title {
-    font-size: clamp(4.9rem, 18.5vw, 10.4rem);
+    /* +20% respecto a antes (antes clamp(4.9rem, 18.5vw, 10.4rem)) */
+    font-size: clamp(5.9rem, 22.2vw, 12.5rem);
     white-space: nowrap;
     max-width: none;
     word-spacing: normal;
@@ -86,6 +87,7 @@
     text-align: center;
     display: block;
     width: 100%;
+    margin-top: -1.5rem; /* sube ligeramente hacia el margen superior */
   }
   /* Móvil: foto centrada debajo del título, antes del texto */
   .about-photo {
@@ -93,9 +95,10 @@
     order: -1;
     grid-column: 1;
     grid-row: 1;
-    margin: 1.25rem auto 1.75rem auto;
-    width: 72%;
-    max-width: 320px;
+    /* +30% (antes 72%) y subida para acercarse al título */
+    margin: -0.5rem auto 1.75rem auto;
+    width: 94%;
+    max-width: 416px;
     height: auto;
   }
   .about-text {
