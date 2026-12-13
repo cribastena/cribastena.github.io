@@ -424,16 +424,24 @@ if (container) {
   }
   measureSet();
 
-  // Duplicar sets hasta cubrir holgadamente el doble del viewport:
-  // el rAF recorre hasta -setWidth y salta a 0, así que hacen falta
-  // al menos 2 sets visibles para que nunca se vea el final.
+  // Duplicar sets hasta cubrir SIEMPRE más que viewport + 1 set extra:
+  // durante el bucle la tira se desplaza hasta -setWidth, así que para que
+  // nunca se vea vacía la pantalla el contenido total debe medir al menos
+  // viewport + setWidth (y con margen extra por seguridad).
   function ensureClones(){
-    while (setWidth * container.children.length / logos.length < window.innerWidth * 2.5) {
+    const needed = window.innerWidth + setWidth * 1.5;
+    while (setWidth * (container.children.length / logos.length) < needed) {
       const clones = Array.from(container.children).slice(0, logos.length).map(l => l.cloneNode(true));
       clones.forEach(c => container.appendChild(c));
     }
   }
   ensureClones();
+
+  // La fuente display puede cargar después de medir: re-medir y re-clonar
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { measureSet(); ensureClones(); });
+  }
+  window.addEventListener('load', () => { measureSet(); ensureClones(); });
 
   let pos = 0;
   let lastTime = null;
